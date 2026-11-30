@@ -9,6 +9,11 @@
   RO = $999 add-on with the system (package $3,998, with soap BONUS) / $1,299 alone.
   New productos-en.html: the 3 offers with prices and online ordering (tipo pedido-agua)
   + Stripe cash-payment links on each card.
+  v4.5 (2026-11-30): SERVICES & SUBSCRIPTIONS SECTION (Carlos's order): salt by subscription,
+  RO filters by subscription and yearly maintenance checkup — NO published prices: each service
+  is quoted in writing for the customer's system and usage (salt: sourcing in progress;
+  filters/maintenance: no price set by Carlos). CTA to the chat (the Drop) + local line.
+  Panel: ../panel-servicios-suscripciones-2026-11-30.md (BUENO/GOOD 13 · MALO/BAD 3 · INDECISO/UNDECIDED 5).
   EXACT OFFER TERMS (Carlos, 2026-11-30): we send the kit; the customer fills it, PAYS the return
   shipping and PAYS the lab for the analysis. NEVER "free analysis", NEVER promise a prepaid return label.
   System price: $2,999 INSTALLED, published. Capture: VPS lead-capture service (same pattern as
@@ -179,6 +184,7 @@
       <button type="button" data-mkt="slc">Salt Lake City</button>
     </nav>
     <a class="menulink" href="#productos">Products</a>
+    <a class="menulink svc" href="#servicios">Services</a>
     <a class="callbtn" data-tel href="tel:+16237778676">☎ <span data-phone>(623) 777-8676</span></a>
     <a class="langlink" href="index.html">ES</a>
   </div>
@@ -380,6 +386,45 @@
   </div>
 </section>
 
+<!-- SERVICES & SUBSCRIPTIONS -->
+<style>
+@media(max-width:560px){.menulink.svc{display:none}}
+</style>
+<section id="servicios">
+  <div class="wrap">
+    <span class="kicker">Services &amp; subscriptions · After the install</span>
+    <h2>Your system takes care of itself</h2>
+    <p class="lead">Installing the system is just the start. What keeps it performing — the salt, the filters, the yearly checkup — can also come to you on its own, like the kit did: no sales visits, and nothing for you to keep track of.</p>
+    <div class="grid3">
+      <article class="pain rv">
+        <div class="n">Subscription · Salt</div>
+        <h3>Salt that shows up on its own</h3>
+        <p>Your softener runs on salt — and running out of salt means running out of soft water. With the subscription, salt arrives at your home on a schedule matched to your system's usage: no hauling bags home from the store, no remembering to check the tank.</p>
+        <p class="fix">We keep the schedule: you just open the door.</p>
+        <a class="prod-cta" href="#servicios" data-chat>Activate it in the chat →</a>
+      </article>
+      <article class="pain rv">
+        <div class="n">Subscription · RO filters</div>
+        <h3>Filters changed right on time</h3>
+        <p>An RO performs only as well as its filters do. When a change is due, we let you know first, and the new filter arrives — or gets installed — right on schedule. Your first change was already booked the day you bought your system; the subscription keeps every change after that off your mind.</p>
+        <p class="fix">Drinking water at its best, with no calendars stuck to your fridge.</p>
+        <a class="prod-cta" href="#servicios" data-chat>Activate it in the chat →</a>
+      </article>
+      <article class="pain rv">
+        <div class="n">Service · Once a year</div>
+        <h3>Yearly checkup for your system</h3>
+        <p>One visit a year to check your softener — and your RO, if you have one — levels, settings and the equipment's overall condition. Whatever we find, we explain it in plain words and leave it with you in writing.</p>
+        <p class="fix">The upkeep that extends your system's life, scheduled by us — not by your memory.</p>
+        <a class="prod-cta" href="#servicios" data-chat>Activate it in the chat →</a>
+      </article>
+    </div>
+    <div class="honest rv">
+      <b>The plain print on services:</b> every service is quoted in writing for your system and your usage before you activate it — that's why you won't see a single one-size price here. And no surprises: we check in before every delivery or visit, and you confirm. If we installed your RO, its first filter change was already booked the day you bought it; the subscription keeps every change after that on schedule.
+    </div>
+    <p class="proofnote">Already a customer and want to activate a service? Do it in the chat — the Drop button, bottom right — or call your local line: <b data-phone>(623) 777-8676</b>.</p>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section style="padding-top:0">
   <div class="wrap">
@@ -412,6 +457,10 @@
     <details>
       <summary>How long does the whole process take?</summary>
       <p>The kit arrives by mail within days; the lab returns results in about 5 business days from receiving your sample. As soon as your report is in, we explain it the same day by message or a short call — your choice.</p>
+    </details>
+    <details>
+      <summary>Can I subscribe to salt, filters and maintenance?</summary>
+      <p>Yes: salt by subscription, delivered on a schedule matched to your system's usage; RO filters changed right on time; and a yearly checkup for your system. Every service is quoted in writing for your system and your usage before you activate it. Activate them in the chat or by phone — see the <a href="#servicios">Services &amp; subscriptions</a> section.</p>
     </details>
   </div>
 </section>
@@ -611,6 +660,18 @@ window.chatwootSettings = { hideMessageBubble: true, position: "right", type: "s
   btn.addEventListener("click", function(){ if (window.$chatwoot) window.$chatwoot.toggle(); });
   window.addEventListener("chatwoot:opened", function(){ btn.classList.add("gota-open"); btn.setAttribute("aria-label", "Close the chat"); if (pill) pill.textContent = "Close"; });
   window.addEventListener("chatwoot:closed", function(){ btn.classList.remove("gota-open"); btn.setAttribute("aria-label", "Open the chat — ask the Drop, our assistant"); if (pill) pill.textContent = pillText; });
+})();
+</script>
+<script>
+/* "Activate it in the chat" CTA (Services section): opens the Drop with a click on its button. */
+(function(){
+  document.querySelectorAll("[data-chat]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      e.preventDefault();
+      var b = document.getElementById("gotaChatBtn");
+      if (b) b.click();
+    });
+  });
 })();
 </script>
 </body>

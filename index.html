@@ -19,6 +19,11 @@
   incluido); RO = add-on $999 con el sistema (paquete $3,998, con BONO de jabones) / $1,299 solo.
   Nueva página productos.html: las 3 ofertas con precio y pedido en línea (tipo pedido-agua)
   + enlaces de pago de contado de Stripe en cada tarjeta.
+  v4.5 (2026-11-30): SECCIÓN SERVICIOS Y SUSCRIPCIONES (orden de Carlos): sal por suscripción,
+  filtros del RO por suscripción y revisión anual de mantenimiento — SIN precios publicados:
+  se cotizan por escrito según el sistema y el consumo del cliente (sal: sourcing en curso;
+  filtros y mantenimiento: sin precio fijado por Carlos). CTA al chat (La Gota) + línea local.
+  Panel: ../panel-servicios-suscripciones-2026-11-30.md (BUENO 13 · MALO 3 · INDECISO 5).
   v4.1 (2026-11-30): SLOT VSL integrado en el hero, sobre el formulario del kit —
   póster con el hook del guion corto y constante VSL_VIDEO_URL en el bloque CONFIG:
   al pegar la URL del video final y republicar, el video entra sin rediseño.
@@ -197,6 +202,7 @@
       <button type="button" data-mkt="slc">Salt Lake City</button>
     </nav>
     <a class="menulink" href="#productos">Productos</a>
+    <a class="menulink svc" href="#servicios">Servicios</a>
     <a class="callbtn" data-tel href="tel:+16237778676">☎ <span data-phone>(623) 777-8676</span></a>
     <a class="langlink" href="en.html">EN</a>
   </div>
@@ -401,6 +407,45 @@
   </div>
 </section>
 
+<!-- SERVICIOS Y SUSCRIPCIONES -->
+<style>
+@media(max-width:560px){.menulink.svc{display:none}}
+</style>
+<section id="servicios">
+  <div class="wrap">
+    <span class="kicker">Servicios y suscripciones · Después de la instalación</span>
+    <h2>Tu sistema se cuida solo</h2>
+    <p class="lead">Instalar el sistema es el principio. Lo que lo mantiene rindiendo — la sal, los filtros, la revisión anual — también te puede llegar solo, como el kit: sin visitas de ventas y sin que lleves la cuenta de nada.</p>
+    <div class="grid3">
+      <article class="pain rv">
+        <div class="n">Suscripción · Sal</div>
+        <h3>Sal que llega sola</h3>
+        <p>Tu suavizador trabaja con sal, y quedarse sin sal es quedarse sin agua suave. Con la suscripción, la sal te llega a tu casa programada según el consumo de tu sistema: no cargas bolsas de la tienda ni tienes que acordarte de revisar el tanque.</p>
+        <p class="fix">La constancia la ponemos nosotros: tú solo abres la puerta.</p>
+        <a class="prod-cta" href="#servicios" data-chat>Actívalo por el chat →</a>
+      </article>
+      <article class="pain rv">
+        <div class="n">Suscripción · Filtros del RO</div>
+        <h3>Filtros cambiados en su fecha</h3>
+        <p>El RO rinde lo que rinden sus filtros. Cuando toca cambio, te avisamos antes y el filtro nuevo te llega — o queda instalado — en su fecha. Tu primer cambio ya quedó agendado desde el día de la venta; la suscripción mantiene todos los siguientes sin que lleves la cuenta.</p>
+        <p class="fix">Agua de tomar al 100%, sin calendarios pegados en el refri.</p>
+        <a class="prod-cta" href="#servicios" data-chat>Actívalo por el chat →</a>
+      </article>
+      <article class="pain rv">
+        <div class="n">Servicio · Una vez al año</div>
+        <h3>Revisión anual de tu sistema</h3>
+        <p>Una visita al año para revisar tu suavizador — y tu RO, si lo tienes —: niveles, ajustes y el estado general del equipo. Lo que encontremos te lo explicamos en español y te lo dejamos por escrito.</p>
+        <p class="fix">El cuidado que alarga la vida de tu sistema, agendado por nosotros.</p>
+        <a class="prod-cta" href="#servicios" data-chat>Actívalo por el chat →</a>
+      </article>
+    </div>
+    <div class="honest rv">
+      <b>La letra clara de los servicios:</b> cada servicio se cotiza por escrito según tu sistema y tu consumo, antes de activarlo — por eso aquí no ves un precio único. Y sin sorpresas: te avisamos antes de cada entrega o visita y tú confirmas. Si tu RO lo instalamos nosotros, su primer cambio de filtros ya quedó agendado desde el día de la venta; la suscripción mantiene todos los siguientes.
+    </div>
+    <p class="proofnote">¿Ya eres cliente y quieres activar un servicio? Hazlo en el chat — el botón de la Gota, abajo a la derecha — o llámanos a tu línea local: <b data-phone>(623) 777-8676</b>.</p>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section style="padding-top:0">
   <div class="wrap">
@@ -433,6 +478,10 @@
     <details>
       <summary>¿Cuánto tarda todo el proceso?</summary>
       <p>El kit llega en días por correo; el laboratorio entrega resultados en aproximadamente 5 días hábiles desde que recibe tu muestra. En cuanto llega tu resultado, te lo explicamos el mismo día por mensaje o llamada corta — tú eliges.</p>
+    </details>
+    <details>
+      <summary>¿Puedo suscribirme a la sal, los filtros y el mantenimiento?</summary>
+      <p>Sí: sal por suscripción que te llega programada según el consumo de tu sistema, filtros del RO cambiados en su fecha y una revisión anual de tu sistema. Cada servicio se cotiza por escrito según tu sistema y tu consumo, antes de activarlo. Actívalos en el chat o por teléfono — mira la sección de <a href="#servicios">Servicios y suscripciones</a>.</p>
     </details>
   </div>
 </section>
@@ -634,6 +683,18 @@ window.chatwootSettings = { hideMessageBubble: true, position: "right", type: "s
   btn.addEventListener("click", function(){ if (window.$chatwoot) window.$chatwoot.toggle(); });
   window.addEventListener("chatwoot:opened", function(){ btn.classList.add("gota-open"); btn.setAttribute("aria-label", "Cerrar el chat"); if (pill) pill.textContent = "Cerrar"; });
   window.addEventListener("chatwoot:closed", function(){ btn.classList.remove("gota-open"); btn.setAttribute("aria-label", "Abrir el chat — pregúntale a la Gota, nuestro asistente"); if (pill) pill.textContent = pillText; });
+})();
+</script>
+<script>
+/* CTA «Actívalo por el chat» (sección Servicios): abre La Gota con un clic en su botón. */
+(function(){
+  document.querySelectorAll("[data-chat]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      e.preventDefault();
+      var b = document.getElementById("gotaChatBtn");
+      if (b) b.click();
+    });
+  });
 })();
 </script>
 </body>
