@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Say language="es-MX">Hola, qué tal. Gracias por llamar a U.S. Water y ACON. Con gusto le ayudo.</Say>
+  <Say language="en-US">Hi there. Thanks for calling U.S. Water and ACON. Happy to help. For English, please stay on the line; the English information comes right after the Spanish.</Say>
+  <Say language="es-MX">De agua: instalamos suavizadores para toda la casa en Phoenix, San Antonio y Salt Lake City, por dos mil novecientos noventa y nueve dólares instalado, u ochenta dólares al mes por sesenta meses. La ósmosis inversa para el agua de beber se agrega por novecientos noventa y nueve junto con el sistema, o mil doscientos noventa y nueve sola; el paquete completo incluye gratis la primera dotación de jabones para la casa. Y le enviamos un kit de prueba de agua sin costo de nuestra parte: usted paga el envío de regreso y el análisis del laboratorio, desde cincuenta y cinco dólares.</Say>
+  <Say language="es-MX">De páginas web: si su negocio no tiene página, la tiene caída o muy vieja, se la construimos de regalo, con la información real de su negocio, y se la enviamos para que la vea. Y nuestro recepcionista digital contesta las llamadas y los mensajes de su negocio las veinticuatro horas, toma los recados y se los pasa a usted, por quinientos dólares al mes, sin contrato.</Say>
+  <Say language="es-MX">Después del tono, dígame su nombre, su número de teléfono, su ciudad y qué necesita. Si le llamamos antes por su página web de regalo o por el recepcionista digital, dígalo en su mensaje. Le devolvemos la llamada hoy mismo.</Say>
+  <Say language="en-US">In English: whole-home water softeners installed in Phoenix, San Antonio and Salt Lake City, twenty-nine ninety-nine installed or eighty dollars a month for sixty months. Reverse osmosis adds nine ninety-nine with the system, or twelve ninety-nine on its own; the full package includes your first set of home soaps, free. We also mail you a water test kit at no charge from us; you pay the return shipping and the lab analysis, starting at fifty-five dollars. For businesses: we build gift websites for shops with no website or an outdated one, and our A.I. digital receptionist answers your business calls and messages twenty-four seven, for five hundred dollars a month, with no contract.</Say>
+  <Say language="en-US">After the beep, please leave your name, your phone number, your city, and what you need. We will call you back today.</Say>
+  <Record action="https://uswater.net/texml/rec-gracias-v1.xml" method="GET" maxLength="120" timeout="8" finishOnKey="#" playBeep="true"/>
+  <Say language="es-MX">No escuchamos su mensaje. Gracias por llamar. Hasta luego.</Say>
+  <Say language="en-US">We did not hear your message. Thanks for calling. Goodbye.</Say>
+  <Hangup/>
+</Response>
