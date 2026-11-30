@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Say voice="Polly.Joanna" language="en-US">Thank you. We received your message and will call you back the same day. Goodbye.</Say>
+  <Say voice="Polly.Mia" language="es-MX">Gracias. Recibimos su mensaje y le devolvemos la llamada el mismo día. Hasta luego.</Say>
+  <Hangup/>
+</Response>
