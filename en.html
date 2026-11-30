@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<!--
+  US WATER LANDING — Mail-in test kit lead machine (v4 EN, 2026-11-30) — English mirror of index.html (ES).
+  v4.3 (2026-11-30): NUMERIC LOGIC AUDIT — out with the "under two dollars a day" claim (false under the
+  final financing: $80/mo ÷ 30.4 ≈ $2.63/day; the monthly line now reads ≈ $2.63 a day)
+  + VSL caption corrected to 75 seconds (= the 1:15 badge) + RO SECTION (under-sink
+  reverse osmosis, complement to the whole-home system; NO invented specs.
+  v4.4 (2026-11-30): PRICES DECIDED by Carlos — the $2,999 sells THE SOFTENER (RO NOT included);
+  RO = $999 add-on with the system (package $3,998, with soap BONUS) / $1,299 alone.
+  New productos-en.html: the 3 offers with prices and online ordering (tipo pedido-agua)
+  + Stripe cash-payment links on each card.
+  EXACT OFFER TERMS (Carlos, 2026-11-30): we send the kit; the customer fills it, PAYS the return
+  shipping and PAYS the lab for the analysis. NEVER "free analysis", NEVER promise a prepaid return label.
+  System price: $2,999 INSTALLED, published. Capture: VPS lead-capture service (same pattern as
+  aconllc.github.io) — POST JSON to LEAD_ENDPOINT. STATUS: STAGED — NOT PUBLISHED (see DEPLOY.md).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Water — No more scale, no sales visits | Mail-in water test kit · $2,999 installed</title>
+<meta name="description" content="Find out what's in your water without letting a salesperson into your home. We mail you a test kit; an independent lab analyzes your water and we explain the results in plain language. Softener installed: $2,999 — published price. Phoenix · San Antonio · Salt Lake City.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a86c9' d='M16 2C16 2 5 14.5 5 21a11 11 0 0 0 22 0C27 14.5 16 2 16 2Z'/%3E%3Cpath fill='none' stroke='%23eaf6fc' stroke-width='2.4' stroke-linecap='round' d='M9.5 21.5c2.2-2.4 4.3-2.4 6.5 0s4.3 2.4 6.5 0'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --abyss:#052a42; --deep:#07395c; --brand:#0a86c9; --aqua:#35c4e8; --foam:#eaf6fc;
+    --gold:#ffd75e; --cta:#ff7a1a; --cta2:#ff9440; --ink:#12242f; --muted:#54687a;
+    --line:#d7e9f2; --card:#ffffff; --bg:#f4fafd;
+    --shadow:0 1px 2px rgba(5,42,66,.06),0 14px 34px -14px rgba(5,42,66,.25);
+    --shadow-lg:0 2px 6px rgba(5,42,66,.08),0 30px 60px -20px rgba(5,42,66,.45);
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em;color:var(--abyss)}
+  h2{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:800;margin-bottom:12px}
+  .kicker{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);background:#dff2fb;border:1px solid #bfe6f7;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+  section{padding:72px 0}
+  .lead{font-size:1.13rem;color:var(--muted);max-width:660px}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(5,42,66,.94);backdrop-filter:blur(10px);color:#fff}
+  .topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;margin-right:auto}
+  .brand svg{width:34px;height:34px;flex:none}
+  .brand b{font-size:1.28rem;font-weight:800;letter-spacing:-.01em;display:block;line-height:1}
+  .brand small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#9fd8ef;margin-top:3px}
+  .mkt{display:flex;gap:6px}
+  .mkt button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#cfeefb;font-weight:700;font-size:.8rem;padding:7px 12px;border-radius:999px;cursor:pointer;transition:all .2s}
+  .mkt button.on{background:var(--aqua);border-color:var(--aqua);color:var(--abyss)}
+  .callbtn{background:linear-gradient(135deg,var(--cta),var(--cta2));color:#fff;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:999px;font-size:.95rem;white-space:nowrap;box-shadow:0 6px 16px rgba(255,122,26,.4)}
+  .langlink{color:#cfeefb;font-weight:700;font-size:.85rem;text-decoration:none;border-bottom:1px dotted #7fc6e8}
+  .menulink{color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap}
+  .menulink:hover{text-decoration:underline}
+  @media(max-width:760px){.mkt{display:none}.brand small{display:none}}
+  .hero{background:linear-gradient(160deg,var(--abyss) 0%,var(--deep) 46%,var(--brand) 130%);color:#fff;position:relative;overflow:hidden;padding:76px 0 100px}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath fill='%23f4fafd' d='M0 32c180-26 360-26 540-6s360 22 540 8 270-18 360-6v28H0z'/%3E%3C/svg%3E") center/cover no-repeat}
+  .hero .kicker{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.35);color:#bdeaff}
+  .hero h1{color:#fff;font-size:clamp(2.05rem,5.6vw,3.35rem);font-weight:800;max-width:780px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.sub{font-size:clamp(1.04rem,2.4vw,1.27rem);color:#d8f1fc;max-width:650px;margin-top:18px}
+  .hero-cta{display:inline-block;background:linear-gradient(135deg,var(--cta),var(--cta2));color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;padding:17px 34px;border-radius:14px;margin-top:28px;box-shadow:0 14px 32px rgba(0,0,0,.35)}
+  .hero .micro{margin-top:14px;font-size:.92rem;color:#a9d9f2}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 16px;font-size:.95rem}
+  .chip b{color:#fff;font-size:1.12rem}
+  .chip span{color:#bdeaff}
+  .price-chip{border-color:var(--gold);background:rgba(255,215,94,.13)}
+  /* ---------- VSL (video slot — see vsl-guiones-2026-11-30.md) ---------- */
+  .vsl{margin-top:32px;max-width:760px}
+  .vsl .vsl-cap{font-size:.95rem;font-weight:700;color:#bdeaff;margin-bottom:10px}
+  .vsl .vsl-cap b{color:var(--gold)}
+  .vsl-frame{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(150deg,#041e33,var(--deep) 55%,var(--brand) 135%);border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 50px -18px rgba(0,0,0,.55);cursor:pointer}
+  .vsl-frame .vsl-poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:26px;text-align:center}
+  .vsl-frame .vsl-hook{color:#fff;font-weight:800;font-size:clamp(1.12rem,3.4vw,1.55rem);line-height:1.28;max-width:560px;letter-spacing:-.01em}
+  .vsl-frame .vsl-hook em{font-style:normal;color:var(--gold)}
+  .vsl-play{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--cta),var(--cta2));display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(255,122,26,.5);flex:none;transition:transform .2s}
+  .vsl-frame:hover .vsl-play{transform:scale(1.07)}
+  .vsl-play svg{width:30px;height:30px;margin-left:4px}
+  .vsl-dur{position:absolute;right:12px;bottom:12px;background:rgba(4,30,51,.82);color:#fff;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px}
+  .vsl-frame iframe,.vsl-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+  .vsl-note{margin-top:10px;font-size:.85rem;color:#a9d9f2}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  @media(max-width:860px){.grid3{grid-template-columns:1fr}}
+  .pain{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;box-shadow:var(--shadow)}
+  .pain .n{font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--cta);text-transform:uppercase}
+  .pain h3{font-size:1.22rem;margin:8px 0}
+  .pain p{color:var(--muted);font-size:.99rem}
+  .pain .fix{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);color:var(--deep);font-weight:600;font-size:.95rem}
+  .steps{background:linear-gradient(180deg,#fff,var(--foam))}
+  .step{display:flex;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);margin-top:16px;align-items:flex-start}
+  .step .num{flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--aqua));color:#fff;font-weight:800;font-size:1.35rem;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:1.2rem;margin-bottom:6px}
+  .step p{color:var(--muted)}
+  .honest{margin-top:22px;background:#fff8e6;border:1px solid #f0d48a;border-radius:var(--r);padding:20px 24px;color:#5c4a12}
+  .honest b{color:#4a3a08}
+  .steps-cta{text-align:center;margin-top:26px}
+  .steps-cta .hero-cta{margin-top:0}
+  @media(max-width:640px){.steps-cta .hero-cta{display:block}}
+  .pricebox{background:linear-gradient(155deg,var(--abyss),var(--deep));color:#fff;border-radius:24px;padding:42px 38px;box-shadow:var(--shadow-lg)}
+  .pricebox h2{color:#fff}
+  .price-big{font-size:clamp(3rem,8vw,4.6rem);font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff}
+  .price-big small{font-size:1.05rem;font-weight:700;color:#bdeaff;letter-spacing:0}
+  .pricebox .vs{color:#bdeaff;max-width:600px;margin-top:10px}
+  .incl{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin-top:26px;padding:0}
+  @media(max-width:700px){.incl{grid-template-columns:1fr}}
+  .incl li{list-style:none;padding-left:28px;position:relative;color:#e6f5fd}
+  .incl li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+  .monthly{margin-top:26px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:16px 20px;color:#e6f5fd}
+  .monthly b{color:var(--gold)}
+  .fineprint{font-size:.8rem;color:#8fc3dd;margin-top:14px}
+  /* ---------- Productos ---------- */
+  .prod-price{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-weight:800;color:var(--abyss);font-size:1rem}
+  .prod-price span{display:block;font-weight:600;color:var(--muted);font-size:.88rem;margin-top:2px}
+  .prod-cta{display:inline-block;margin-top:12px;font-weight:800;color:var(--brand);text-decoration:none}
+  .prod-cta:hover{text-decoration:underline}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:12px;box-shadow:var(--shadow)}
+  summary{font-weight:700;cursor:pointer;color:var(--abyss);font-size:1.05rem}
+  details p{color:var(--muted);margin-top:10px}
+  .formsec{background:linear-gradient(160deg,var(--deep),var(--brand) 140%);color:#fff}
+  .formsec h2{color:#fff}
+  .formsec .lead{color:#d8f1fc}
+  .formcard{background:#fff;color:var(--ink);border-radius:24px;padding:36px 32px;box-shadow:var(--shadow-lg);max-width:680px;margin:34px auto 0}
+  .formcard h3{font-size:1.45rem;margin-bottom:6px}
+  .formcard .sub{color:var(--muted);margin-bottom:8px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:640px){.frow{grid-template-columns:1fr}}
+  label.fl{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px;color:var(--deep)}
+  input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:1rem;font-family:inherit;background:#fbfeff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 4px rgba(53,196,232,.18)}
+  .opts{display:grid;gap:8px;margin-top:4px}
+  label.opt{display:flex;gap:10px;align-items:center;background:#f0f8fc;border:1px solid var(--line);border-radius:12px;padding:11px 15px;cursor:pointer;font-weight:600}
+  label.opt input{width:auto}
+  .cta{display:block;width:100%;background:linear-gradient(135deg,var(--cta),var(--cta2));color:#fff;border:none;border-radius:14px;padding:18px;font-size:1.16rem;font-weight:800;cursor:pointer;margin-top:22px;box-shadow:0 12px 26px rgba(255,122,26,.35)}
+  .cta:disabled{opacity:.6;cursor:wait}
+  .formnote{font-size:.83rem;color:var(--muted);margin-top:14px;text-align:center}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  #gracias{display:none;text-align:center;padding:20px 6px}
+  #gracias .big{font-size:2.6rem}
+  #gracias h3{margin:10px 0 8px}
+  #gracias p{color:var(--muted)}
+  footer{background:var(--abyss);color:#a9d9f2;padding:44px 0 54px;font-size:.92rem}
+  footer b{color:#fff}
+  footer a{color:#bdeaff}
+  .disc{font-size:.78rem;color:#7fb2cc;margin-top:16px;max-width:860px}
+  .legal{border-top:1px solid rgba(255,255,255,.16);margin-top:26px;padding-top:22px}
+  .legal h4{color:#fff;font-size:.95rem;margin:20px 0 4px;letter-spacing:.01em}
+  .legal h4:first-child{margin-top:0}
+  .legal p{font-size:.82rem;color:#8fc3dd;max-width:920px;margin-top:6px;line-height:1.65}
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  /* ---------- Prueba real (sin testimonios inventados) ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
+  blockquote.q{background:#fff;border:1px solid var(--line);border-left:4px solid var(--aqua);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+  blockquote.q p{font-size:1.04rem;color:var(--ink);font-style:italic}
+  blockquote.q cite{display:block;margin-top:10px;font-style:normal;font-size:.84rem;color:var(--muted)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+  @media(max-width:1020px){.grid4{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.grid4{grid-template-columns:1fr}}
+  .ocard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+  .ocard .n{font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+  .ocard h3{font-size:1.12rem;margin-bottom:8px}
+  .ocard p{color:var(--muted);font-size:.97rem}
+  .proofnote{font-size:.88rem;color:var(--muted);margin-top:16px}
+  @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="US Water">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#35c4e8" d="M16 2C16 2 5 14.5 5 21a11 11 0 0 0 22 0C27 14.5 16 2 16 2Z"/><path fill="none" stroke="#052a42" stroke-width="2.4" stroke-linecap="round" d="M9.5 21.5c2.2-2.4 4.3-2.4 6.5 0s4.3 2.4 6.5 0"/></svg>
+      <span><b>US Water</b><small>Clean water · No hassle</small></span>
+    </a>
+    <nav class="mkt" aria-label="Your city">
+      <button type="button" data-mkt="phx" class="on">Phoenix</button>
+      <button type="button" data-mkt="sa">San Antonio</button>
+      <button type="button" data-mkt="slc">Salt Lake City</button>
+    </nav>
+    <a class="menulink" href="#productos">Products</a>
+    <a class="callbtn" data-tel href="tel:+16237778676">☎ <span data-phone>(623) 777-8676</span></a>
+    <a class="langlink" href="index.html">ES</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">Mail-in test kit · No sales visits</span>
+    <h1>Your water is leaving scale everywhere. <em>Find out — without a salesperson in your kitchen.</em></h1>
+    <p class="sub">We mail you a water test kit. You fill it from your tap, an independent lab analyzes it, and we explain the results in plain language. And if your water needs a system, the price is already published — before any appointment.</p>
+    <a class="hero-cta" href="#kit">Request your test kit →</a>
+    <p class="micro">No appointments. No visits. No pressure. You decide with the results in hand.</p>
+    <!-- VSL — the final video connects via VSL_VIDEO_URL (script, CONFIG block). Poster = the short script's hook. -->
+    <div class="vsl rv">
+      <p class="vsl-cap">▶ Watch this before you request your kit — <b>75 seconds</b></p>
+      <div class="vsl-frame" id="vsl-frame" role="button" tabindex="0" aria-label="Play the US Water video">
+        <div class="vsl-poster">
+          <span class="vsl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M8 5v14l11-7z"/></svg></span>
+          <p class="vsl-hook">&ldquo;That white crust on your shower&hellip; <em>is also inside your pipes</em> and your water heater.&rdquo;</p>
+        </div>
+        <span class="vsl-dur">1:15</span>
+      </div>
+      <p class="vsl-note">No sales visit: the video explains the kit, the lab analysis and the published price — then you decide.</p>
+    </div>
+    <div class="chips">
+      <div class="chip price-chip"><b>$2,999</b> <span>softener INSTALLED — published price</span></div>
+      <div class="chip"><b>3 steps</b> <span>and none of them is opening your door to a salesperson</span></div>
+      <div class="chip"><b data-phone>(623) 777-8676</b> <span>local <span data-city>Phoenix</span> line</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">What we found in real homeowner comments</span>
+    <h2>Hard water doesn't warn you. It builds up.</h2>
+    <p class="lead">We listened to hundreds of homeowner comments across Arizona, Texas and Utah. These are the three problems that come up again and again — and all three have the same root: the water coming into your home.</p>
+    <div class="grid3">
+      <article class="pain rv">
+        <div class="n">Problem #1 · Most mentioned</div>
+        <h3>Scale that always comes back</h3>
+        <p>You scrub the shower glass, the granite and the faucets… and two weeks later it looks the same. It's not your cleaning — it's the mineral arriving with every gallon of water.</p>
+        <p class="fix">The fix: treat the water where it enters, so scale stops forming — instead of scrubbing it forever.</p>
+      </article>
+      <article class="pain rv">
+        <div class="n">Problem #2</div>
+        <h3>Dry skin, rough hair, yellowed laundry</h3>
+        <p>Minerals stay on your skin and hair, so no shampoo or lotion ever quite "catches up". And white laundry comes out of the washer with a yellow tint.</p>
+        <p class="fix">The fix: softened, filtered water for the whole home — you feel it from the first shower.</p>
+      </article>
+      <article class="pain rv">
+        <div class="n">Problem #3</div>
+        <h3>Your water heater is filling with scale</h3>
+        <p>It's the hidden expense: the heater works slower, uses more energy and dies years early. The same thing happens to your washer and dishwasher.</p>
+        <p class="fix">The fix: protect the heater, washer and dishwasher at the same time, right where the water comes in.</p>
+      </article>
+    </div>
+    <div class="quotes">
+      <blockquote class="q rv"><p>"The water in AZ is horrible"</p><cite>— Title of a public post on Threads about Arizona water — it drew 54 comments</cite></blockquote>
+      <blockquote class="q rv"><p>"Has getting the water softener been worth it??"</p><cite>— One of the most repeated questions across the real comments we listened to</cite></blockquote>
+    </div>
+    <p class="proofnote">These are real public comments about <b>hard water — the problem</b> — gathered in our social-media listening across Arizona, Texas and Utah. <b>They are not US Water customers</b>: when we have real customer testimonials, you'll see them here with names and cities. Making them up would be disrespecting you.</p>
+  </div>
+</section>
+
+<!-- WHAT YOU'LL NOTICE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">No made-up testimonials</span>
+    <h2>What you'll notice</h2>
+    <p class="lead">No customer is saying this: it's what water does when it enters your home softened and filtered. You'll check it yourself in your shower, your faucets and your dishes.</p>
+    <div class="grid4">
+      <article class="ocard rv"><div class="n">Skin</div><h3>Skin that doesn't end up tight</h3><p>Without hard water's mineral film, soap rinses off completely and your skin doesn't keep that dry, tight feeling after a shower.</p></article>
+      <article class="ocard rv"><div class="n">Hair</div><h3>Softer, more manageable hair</h3><p>Water without hardness doesn't leave hair rough or dull — and your shampoo lathers with less.</p></article>
+      <article class="ocard rv"><div class="n">Faucets &amp; shower</div><h3>Scale stops forming</h3><p>The white spots on faucets, shower heads and glass stop coming back days after you clean: the mineral that causes them stops entering your home.</p></article>
+      <article class="ocard rv"><div class="n">Dishes</div><h3>Glasses without white spots</h3><p>Dishes and glasses come out of the dishwasher without the cloudy film and spots that hard water leaves as it dries.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW THE KIT WORKS -->
+<section class="steps" id="kit">
+  <div class="wrap">
+    <span class="kicker">How it works</span>
+    <h2>Know your water in 3 steps — zero hassle</h2>
+    <p class="lead">The big dealers require a 30–60 minute visit in your kitchen before they'll give you a number. We don't. Everything happens by mail and by message.</p>
+    <div class="step rv">
+      <div class="num">1</div>
+      <div>
+        <h3>We mail the kit to your home</h3>
+        <p>Request your kit right here or by phone. It arrives by mail with simple instructions. Nobody knocks on your door.</p>
+      </div>
+    </div>
+    <div class="step rv">
+      <div class="num">2</div>
+      <div>
+        <h3>You fill it and send it to the lab</h3>
+        <p>Fill the bottle from your tap — it takes two minutes — and mail it to the laboratory. The return shipping and the lab analysis are paid by you directly (from $55 depending on the panel you choose). No middlemen, no surprises.</p>
+      </div>
+    </div>
+    <div class="step rv">
+      <div class="num">3</div>
+      <div>
+        <h3>We explain your results in plain language</h3>
+        <p>When the lab delivers your report, we explain it in a short, clear message: your hardness level, what it's doing to your home and — only if you need one — which system fixes it and what it costs. If your water is fine, we'll tell you that too.</p>
+      </div>
+    </div>
+    <div class="honest rv">
+      <b>Plain terms, no fine print:</b> we don't run the analysis and it isn't free. What we give you at no cost is mailing you the kit and explaining your results. The return shipping and the lab analysis are paid by you, directly to the lab. We'd rather tell you here, before you request anything.
+    </div>
+    <div class="steps-cta rv"><a class="hero-cta" href="#form-kit">Request your kit — it arrives by mail →</a></div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section>
+  <div class="wrap">
+    <div class="pricebox rv">
+      <span class="kicker" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#bdeaff">Published price · No appointment needed to know it</span>
+      <div class="price-big">$2,999 <small>USD · SOFTENER INSTALLED</small></div>
+      <p class="vs">The big brands don't publish their price: it only shows up after the in-home sales visit, and the real quotes homeowners report land between <b style="color:#fff">$5,500 and $7,000</b> — sometimes more. Our price is right here, in the open, before we ever talk.</p>
+      <ul class="incl">
+        <li>Softener + filtration for the whole home</li>
+        <li>Professional installation included</li>
+        <li>Sized using YOUR lab results</li>
+        <li>Standard parts — any plumber can service it (no brand lock-in)</li>
+        <li>Written warranty, in English and Spanish</li>
+        <li>Spanish-first service, with a local number in your city</li>
+      </ul>
+      <div class="monthly">Prefer monthly payments? <b>Example: $80/month over 60 payments (≈ $2.63 a day)</b> to protect all the water in your home, subject to approval — the cash price is $2,999 and your exact plan is confirmed in writing before you sign.</div>
+      <p class="fineprint">The monthly example is illustrative and subject to approval and the terms of the financing provider; your exact payment and terms are confirmed in writing in your quote before you sign or pay anything.</p>
+      <div class="monthly" style="margin-top:14px">Want the complete pair? <b>Softener + RO: $3,998</b> — the RO comes out to $999 added to the same installation (alone: $1,299) and the package includes a bonus first supply of Pure &amp; Gentle household soaps. <a href="productos-en.html" style="color:#ffd75e;font-weight:800">See all 3 products &amp; order →</a> · <a href="jabones-en.html" style="color:#ffd75e;font-weight:800">See the soaps →</a></div>
+      <a class="hero-cta" href="#kit">Start with your kit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="productos">
+  <div class="wrap">
+    <span class="kicker">Our products</span>
+    <h2>Three products. Nothing your water doesn't need.</h2>
+    <p class="lead">No endless catalogs and no look-alike models: this is everything we sell, in the order your home needs it — first find out what your water carries, then treat it, finally polish the water you drink.</p>
+    <div class="grid3">
+      <article class="pain rv">
+        <div class="n">Step zero · Know your water</div>
+        <h3>Mail-in test kit</h3>
+        <p>The analysis is done by an independent laboratory (SimpleLab / Tap Score), not a salesperson: you fill the bottle with water from your tap, mail it in and get the real result — hardness, minerals and whatever your water carries. We mail you the kit and explain your results in Spanish or English, at no cost.</p>
+        <div class="prod-price">Kit mailed at no cost<span>Return shipping and analysis: from $55, paid by you directly to the lab</span></div>
+        <a class="prod-cta" href="#pedir">Request your kit →</a>
+      </article>
+      <article class="pain rv">
+        <div class="n">Whole home · Installed</div>
+        <h3>Whole-home water softener</h3>
+        <p>Softener + filtration where the water comes in: it attacks all three problems at the root — the scale that always comes back, dry skin and yellowed laundry, and the water heater filling with scale inside. It's sized using YOUR lab results, with professional installation, a written warranty and standard parts.</p>
+        <div class="prod-price">$2,999 installed<span>Or example: $80/month over 60 payments (≈ $2.63 a day), subject to approval</span></div>
+        <a class="prod-cta" href="productos-en.html#softener">See the softener &amp; order →</a>
+      </article>
+      <article class="pain rv">
+        <div class="n">Drinking water · Your kitchen</div>
+        <h3>Reverse osmosis (RO)</h3>
+        <p>The kitchen stage: it sits under the sink and polishes the water you drink and cook with, served from its own faucet. It's the fix for odd taste or smell — and goodbye to water jugs.</p>
+        <div class="prod-price">$999 with the system · $1,299 alone<span>In the package (softener + RO: $3,998) the RO comes out to $999 in the same installation — and the package includes a bonus first supply of Pure &amp; Gentle household soaps</span></div>
+        <a class="prod-cta" href="productos-en.html#ro">See the RO &amp; order →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RO — DRINKING WATER -->
+<section class="steps">
+  <div class="wrap">
+    <span class="kicker">The finishing touch · Drinking water</span>
+    <h2>The home protected. And the water you drink, polished.</h2>
+    <p class="lead">The whole-home system treats water where it enters: it protects your pipes, water heater, shower and washer. The RO — reverse osmosis — is the kitchen stage: it sits under the sink and polishes the water you drink and cook with, served from its own faucet.</p>
+    <div class="grid3">
+      <article class="pain rv">
+        <div class="n">First line · Whole home</div>
+        <h3>Softener + filtration</h3>
+        <p>It treats every gallon coming into your home: no scale in pipes or appliances, and water that feels better on skin, hair and laundry.</p>
+        <p class="fix">Its job: protect the whole house, from the entry line to every tap.</p>
+      </article>
+      <article class="pain rv">
+        <div class="n">The finishing touch · Your kitchen</div>
+        <h3>RO under the sink</h3>
+        <p>A dedicated stage just for drinking and cooking water: it comes out of its own faucet ready for your glass, your coffee maker and your pot — no water jugs.</p>
+        <p class="fix">Its job: polish the water that goes into your body.</p>
+      </article>
+      <article class="pain rv">
+        <div class="n">The complete pair</div>
+        <h3>Each stage in its place</h3>
+        <p>The whole-home stage guards your plumbing and appliances; the RO polishes your drinking water. Together they cover the entire house: from the entry line to your glass.</p>
+        <p class="fix">Not one stage more, not one less: the ones your water actually needs.</p>
+      </article>
+    </div>
+    <div class="honest rv">
+      <b>Is the RO included, or is it an add-on?</b> It's an add-on — and its price is already published: <b>$999 when it goes in with the softener</b> in the same installation (complete package $3,998, with a bonus first supply of Pure &amp; Gentle household soaps) or <b>$1,299 installed on its own</b>. It goes in writing in your quote, before you sign — and we only recommend it if your water needs it: we don't sell you stages your water doesn't need.
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">Honest questions</span>
+    <h2>What everyone asks</h2>
+    <details>
+      <summary>Is the water analysis free?</summary>
+      <p>No — and we'll tell you that up front. We mail you the kit at no cost and explain your results at no cost. The return shipping and the lab analysis are paid by you, directly to the laboratory — from $55 depending on the panel you choose (hardness and minerals are the essentials for deciding). When someone promises a "free water test", it's usually paid for inside a sales visit.</p>
+    </details>
+    <details>
+      <summary>Why don't you come test the water at my home, like the others?</summary>
+      <p>Because that "free in-home test" is a 30–60 minute sales appointment, and the #1 complaint against the big dealers is same-day pressure to sign. With the kit, an independent lab runs your analysis — not a salesperson — and you decide calmly, with the results in hand.</p>
+    </details>
+    <details>
+      <summary>What does the softener cost and what's included?</summary>
+      <p>$2,999 installed: softener + whole-home filtration, professional installation included, a written warranty and standard parts (no brand lock-in — any plumber can service it). The price is published because it is the price — it doesn't change based on how you negotiate. The RO is optional: add it for $999 together with the softener (complete package $3,998) or $1,299 installed on its own.</p>
+    </details>
+    <details>
+      <summary>What if my results come back fine?</summary>
+      <p>We tell you, and we sell you nothing. The kit is for knowing, not for obligating you. If your water is within normal levels, you keep the peace of mind — backed by a lab report.</p>
+    </details>
+    <details>
+      <summary>I rent my home. Can I still request a kit?</summary>
+      <p>Yes: knowing what's in your water requires no installation. If your results show a problem, you can share the report with your landlord — many landlords pay for the system when they see the damage scale does to their property. For no-install options, ask us in the form.</p>
+    </details>
+    <details>
+      <summary>Which cities do you serve?</summary>
+      <p>The Phoenix metro, San Antonio and Salt Lake City — each with its own local number (you can switch your city at the top). The kit ships by mail anywhere in the US; installations are done in these three areas.</p>
+    </details>
+    <details>
+      <summary>How long does the whole process take?</summary>
+      <p>The kit arrives by mail within days; the lab returns results in about 5 business days from receiving your sample. As soon as your report is in, we explain it the same day by message or a short call — your choice.</p>
+    </details>
+  </div>
+</section>
+
+<!-- FORM / LEAD MAGNET -->
+<section class="formsec" id="pedir">
+  <div class="wrap">
+    <span class="kicker" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#bdeaff">The first step</span>
+    <h2>Request your test kit</h2>
+    <p class="lead">Leave your details and we'll mail it. No visit, no sales call: just your shipping confirmation.</p>
+    <div class="formcard">
+      <form id="form-kit" novalidate>
+        <h3>Where should we send your kit?</h3>
+        <p class="sub">2 minutes. Your details are only used to send your kit and explain your results.</p>
+        <label class="fl" for="f-nombre">Full name *</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Your name">
+        <div class="frow">
+          <div>
+            <label class="fl" for="f-tel">Phone / WhatsApp *</label>
+            <input id="f-tel" name="telefono" type="tel" autocomplete="tel" required placeholder="(000) 000-0000">
+          </div>
+          <div>
+            <label class="fl" for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@email.com">
+          </div>
+        </div>
+        <div class="frow">
+          <div>
+            <label class="fl" for="f-ciudad">Your city *</label>
+            <select id="f-ciudad" name="mercado" required>
+              <option value="phoenix">Phoenix, AZ</option>
+              <option value="san-antonio">San Antonio, TX</option>
+              <option value="salt-lake-city">Salt Lake City, UT</option>
+              <option value="otra">Another city</option>
+            </select>
+          </div>
+          <div>
+            <label class="fl" for="f-zip">ZIP code *</label>
+            <input id="f-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required placeholder="85001">
+          </div>
+        </div>
+        <label class="fl" for="f-dir">Mailing address for the kit *</label>
+        <input id="f-dir" name="direccion" type="text" autocomplete="street-address" required placeholder="Street and number, city, state">
+        <label class="fl">What bothers you most about your water?</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="dolor" value="sarro"> Scale on the shower, faucets and glass</label>
+          <label class="opt"><input type="radio" name="dolor" value="piel-cabello"> Dry skin / rough hair / yellowed laundry</label>
+          <label class="opt"><input type="radio" name="dolor" value="calentador"> Damaged water heater or appliances</label>
+          <label class="opt"><input type="radio" name="dolor" value="sabor-olor"> Strange taste or smell</label>
+          <label class="opt"><input type="radio" name="dolor" value="solo-saber"> I just want to know what's in my water</label>
+        </div>
+        <label class="fl">Do you own your home?</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="vivienda" value="dueno"> Yes, I own it</label>
+          <label class="opt"><input type="radio" name="vivienda" value="renta"> I rent</label>
+        </div>
+        <label class="fl" for="f-msg">Anything else we should know? (optional)</label>
+        <textarea id="f-msg" name="mensaje" rows="3" placeholder="E.g.: the water tastes like chlorine, my heater already failed once…"></textarea>
+        <input class="hp" type="text" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="cta" id="btn-enviar" type="submit">Send my kit →</button>
+        <p class="formnote">By submitting this form, you agree that US Water / ACON LLC may contact you by phone, text message (SMS) and email about your kit request and your results. Message and data rates from your carrier may apply. Reply STOP to any text message to opt out of SMS; message frequency varies with the progress of your request. No spam, and we never sell your data. Remember: the return shipping and the lab analysis are paid by you, directly to the lab (from $55).</p>
+      </form>
+      <div id="gracias" role="status">
+        <div class="big">💧</div>
+        <h3>Done! Your kit is on its way.</h3>
+        <p>We'll confirm shipment by message. When it arrives: fill it from your tap, mail it to the lab (return shipping and the analysis are paid by you, from $55) and as soon as your results are in, we'll explain them in plain language.</p>
+        <p style="margin-top:12px">Questions? Call your local line: <a data-tel href="tel:+16237778676"><b data-phone>(623) 777-8676</b></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>US Water</b> — whole-home water filtration and softening. Published price, no pressure visits.</p>
+    <p style="margin-top:10px">Phoenix, AZ · <a href="tel:+16237778676">(623) 777-8676</a> &nbsp;|&nbsp; San Antonio, TX · <a href="tel:+12104896645">(210) 489-6645</a> &nbsp;|&nbsp; Salt Lake City, UT · <a href="tel:+13855813456">(385) 581-3456</a></p>
+        <p style="margin-top:18px"><a href="politicas-en.html" style="font-weight:800">Policies &amp; Terms</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ====== CONFIG — see DEPLOY.md ====== */
+  var LEAD_ENDPOINT = "https://manitoba-campbell-height-think.trycloudflare.com/lead"; // TEMPORARY (tunnel) — replace with permanent subdomain at publish time
+  var VSL_VIDEO_URL = ""; // ← FINAL VSL: paste the video URL here (YouTube, Vimeo or .mp4) and republish. Empty = poster active (click scrolls to the kit). Scripts: vsl-guiones-2026-11-30.md
+  var MARKETS = {
+    phx: { phone: "(623) 777-8676", tel: "+16237778676", city: "Phoenix", form: "phoenix" },
+    sa:  { phone: "(210) 489-6645", tel: "+12104896645", city: "San Antonio", form: "san-antonio" },
+    slc: { phone: "(385) 581-3456", tel: "+13855813456", city: "Salt Lake City", form: "salt-lake-city" }
+  };
+  var params = new URLSearchParams(location.search);
+  var current = MARKETS[params.get("mercado")] ? params.get("mercado") : "phx";
+  function applyMarket(k){
+    current = k; var m = MARKETS[k];
+    document.querySelectorAll("[data-phone]").forEach(function(el){ el.textContent = m.phone; });
+    document.querySelectorAll("[data-tel]").forEach(function(el){ el.setAttribute("href", "tel:" + m.tel); });
+    document.querySelectorAll("[data-city]").forEach(function(el){ el.textContent = m.city; });
+    document.querySelectorAll(".mkt button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-mkt") === k); });
+    var sel = document.getElementById("f-ciudad");
+    if (sel) sel.value = m.form;
+  }
+  document.querySelectorAll(".mkt button").forEach(function(b){
+    b.addEventListener("click", function(){ applyMarket(b.getAttribute("data-mkt")); });
+  });
+  applyMarket(current);
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); }, { threshold: .1 });
+    document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+  }
+  /* VSL — facade: the real video only loads on click (fast on mobile).
+     With no URL configured, the click scrolls to the kit section. */
+  var vslFrame = document.getElementById("vsl-frame");
+  function loadVSL(){
+    if (!VSL_VIDEO_URL) { document.getElementById("kit").scrollIntoView({ behavior: "smooth" }); return; }
+    var url = VSL_VIDEO_URL, html = "";
+    var yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+    var vm = url.match(/vimeo\.com\/(\d+)/);
+    if (yt) html = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&rel=0" title="US Water video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    else if (vm) html = '<iframe src="https://player.vimeo.com/video/' + vm[1] + '?autoplay=1" title="US Water video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    else html = '<video src="' + url + '" controls autoplay playsinline></video>';
+    vslFrame.innerHTML = html;
+    vslFrame.style.cursor = "default";
+    vslFrame.removeEventListener("click", loadVSL);
+  }
+  if (vslFrame) {
+    vslFrame.addEventListener("click", loadVSL);
+    vslFrame.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); loadVSL(); } });
+  }
+  var form = document.getElementById("form-kit");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (form.empresa_web && form.empresa_web.value) return; // honeypot
+    var btn = document.getElementById("btn-enviar");
+    var nombre = document.getElementById("f-nombre").value.trim();
+    var tel = document.getElementById("f-tel").value.trim();
+    var zip = document.getElementById("f-zip").value.trim();
+    var dir = document.getElementById("f-dir").value.trim();
+    if (!nombre || !tel || !zip || !dir) { alert("Some required fields (*) are missing — we can't mail your kit without an address."); return; }
+    btn.disabled = true; btn.textContent = "Sending…";
+    var payload = { tipo: "kit-agua", idioma: "en", mercado_ui: current };
+    new FormData(form).forEach(function(v, k){ if (k !== "empresa_web") payload[k] = v; });
+    ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(u){ if (params.get(u)) payload[u] = params.get(u); });
+    fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ if (!r.ok || !d.ok) throw new Error("send failed"); form.style.display = "none"; var g = document.getElementById("gracias"); g.style.display = "block"; g.scrollIntoView({ behavior: "smooth" }); }); })
+      .catch(function(){ btn.disabled = false; btn.textContent = "Send my kit →"; alert("Something went wrong sending. Check your connection and try again — your answers are still here. Or call your local line."); });
+  });
+})();
+</script>
+<style>
+/* ===== THE DROP — custom chat launcher (replaces Chatwoot's standard bubble) ===== */
+.gota-chat-btn{position:fixed;right:20px;bottom:20px;z-index:2147483647;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;font:inherit;transition:opacity .25s ease,transform .25s ease}
+.gota-chat-btn:focus-visible{outline:3px solid var(--aqua,#35c4e8);outline-offset:3px;border-radius:999px}
+.gota-pill{background:#fff;color:var(--deep,#07395c);font-weight:700;font-size:14px;line-height:1;padding:11px 15px;border-radius:999px;border:1px solid var(--line,#d7e9f2);box-shadow:0 8px 24px rgba(5,42,66,.20);white-space:nowrap}
+.gota-face{position:relative;flex:0 0 auto;width:64px;height:64px;border-radius:50%;transition:transform .25s ease}
+.gota-face img{display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 10px 28px rgba(5,42,66,.35)}
+.gota-face::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--aqua,#35c4e8);animation:gotaPulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes gotaPulse{0%{transform:scale(1);opacity:.75}70%{transform:scale(1.45);opacity:0}100%{transform:scale(1.45);opacity:0}}
+.gota-chat-btn:hover .gota-face{transform:translateY(-2px) scale(1.05)}
+.gota-face::before{content:"✕";position:absolute;top:-5px;right:-5px;z-index:2;width:24px;height:24px;border-radius:50%;background:var(--deep,#07395c);color:#fff;font-size:12px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 4px 12px rgba(5,42,66,.35);opacity:0;transform:scale(.4);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.gota-chat-btn.gota-open .gota-face::before{opacity:1;transform:scale(1)}
+.gota-chat-btn.gota-open .gota-face::after{animation:none;opacity:0}
+@media (max-width:560px){.gota-chat-btn{right:16px;bottom:16px}.gota-pill{display:none}.gota-face,.gota-face img{width:60px;height:60px}}
+@media (max-width:668px){.gota-chat-btn.gota-open{top:10px;right:12px;bottom:auto}.gota-chat-btn.gota-open .gota-face,.gota-chat-btn.gota-open .gota-face img{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){.gota-face::after{animation:none}.gota-chat-btn,.gota-face{transition:none}}
+</style>
+<button id="gotaChatBtn" class="gota-chat-btn" type="button" aria-label="Open the chat — ask the Drop, our assistant">
+  <span class="gota-pill">Questions? Ask the Drop</span>
+  <span class="gota-face"><img src="assets/gota-mascota.webp" alt="" width="64" height="64" loading="lazy"></span>
+</button>
+<script>
+/* ===== AI CHAT AGENT — US Water (Chatwoot, inbox "US Water — Sitio Web")
+   Answers questions and educates the visitor; knowledge base:
+   02-agua/chatbot-kb-agua.md (UPDATE to mail-in kit terms before
+   autonomous replies — v1 still carries the old offer).
+   Base URL = public VPS tunnel (interim; permanent with the
+   Cloudflare migration). ===== */
+window.chatwootSettings = { hideMessageBubble: true, position: "right", type: "standard", launcherTitle: "Ask the Drop" };
+(function(d,t){
+  var BASE_URL = "https://shoes-routines-guards-correspondence.trycloudflare.com";
+  var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+  g.src = BASE_URL + "/packs/js/sdk.js"; g.defer = true; g.async = true;
+  s.parentNode.insertBefore(g,s);
+  g.onload = function(){ window.chatwootSDK.run({ websiteToken: "BLHjaC2m2PYWkr2ZqEjg7M4E", baseUrl: BASE_URL }); };
+})(document,"script");
+/* The Drop opens AND closes the chat (toggle). It NEVER hides: the standard
+   widget has no X in its header and its bubble stays hidden
+   (hideMessageBubble), so this button is the close control — when open it
+   switches to a "Close" state with a visible ✕ badge. */
+(function(){
+  var btn = document.getElementById("gotaChatBtn");
+  if (!btn) return;
+  var pill = btn.querySelector(".gota-pill");
+  var pillText = pill ? pill.textContent : "";
+  btn.addEventListener("click", function(){ if (window.$chatwoot) window.$chatwoot.toggle(); });
+  window.addEventListener("chatwoot:opened", function(){ btn.classList.add("gota-open"); btn.setAttribute("aria-label", "Close the chat"); if (pill) pill.textContent = "Close"; });
+  window.addEventListener("chatwoot:closed", function(){ btn.classList.remove("gota-open"); btn.setAttribute("aria-label", "Open the chat — ask the Drop, our assistant"); if (pill) pill.textContent = pillText; });
+})();
+</script>
+</body>
+</html>

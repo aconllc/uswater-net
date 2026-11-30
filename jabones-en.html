@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<!--
+  US WATER — PURE & GENTLE SOAPS PAGE, ENGLISH (2026-11-30)
+  Carlos's order (~01:10 MST): a page like Ecoverse USA's, but BETTER.
+  CLONED from Ecoverse (ecoverseusa.com): the soap line presented as a
+  categorized set, the bonus tied to the system purchase, and the product
+  benefit list next to the order page.
+  IMPROVED: published combo price ($3,998 with the first supply included),
+  documented yield per product, ordering with NO sales visit (on-page form),
+  benefits ONLY as published by the manufacturer (Pure & Gentle Inc.,
+  pureandgentlesoap.com), and full bilingual parity.
+  REORDER pricing: NOT published — the distributor quote is in progress
+  (dealer application pending a live-browser submission).
+  Order: POST JSON tipo="pedido-agua", producto="jabones" to LEAD_ENDPOINT
+  (branch validated on the VPS 2026-11-30, backup server.py.bak-2026-11-30-jabones).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Water — Pure & Gentle Soaps for the Whole Home | First Supply FREE with the Package</title>
+<meta name="description" content="Pure & Gentle soaps and concentrates at US Water: laundry, dishes, cleaning and personal care, formulated to perform best with softened water. First supply included with the $3,998 Softener + RO Package. Phoenix · San Antonio · Salt Lake City.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a86c9' d='M16 2C16 2 5 14.5 5 21a11 11 0 0 0 22 0C27 14.5 16 2 16 2Z'/%3E%3Cpath fill='none' stroke='%23eaf6fc' stroke-width='2.4' stroke-linecap='round' d='M9.5 21.5c2.2-2.4 4.3-2.4 6.5 0s4.3 2.4 6.5 0'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Product","name":"Pure & Gentle Household Soaps — US Water","brand":{"@type":"Brand","name":"Pure & Gentle"},"description":"Pure & Gentle concentrates for the whole home — laundry, dishes, cleaning and personal care — formulated to perform best with softened water. The first supply is included with the US Water Softener + Reverse Osmosis Package."},
+{"@type":"Product","name":"Softener + Reverse Osmosis Package — US Water","description":"Whole-home softener + under-sink reverse osmosis, installed in the same visit. Includes a bonus first supply of Pure & Gentle household soaps.","offers":{"@type":"Offer","priceCurrency":"USD","price":"3998","availability":"https://schema.org/InStock"}}
+]}
+</script>
+<style>
+  :root{
+    --abyss:#052a42; --deep:#07395c; --brand:#0a86c9; --aqua:#35c4e8; --foam:#eaf6fc;
+    --gold:#ffd75e; --cta:#ff7a1a; --cta2:#ff9440; --ink:#12242f; --muted:#54687a;
+    --line:#d7e9f2; --card:#ffffff; --bg:#f4fafd;
+    --shadow:0 1px 2px rgba(5,42,66,.06),0 14px 34px -14px rgba(5,42,66,.25);
+    --shadow-lg:0 2px 6px rgba(5,42,66,.08),0 30px 60px -20px rgba(5,42,66,.45);
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em;color:var(--abyss)}
+  h2{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:800;margin-bottom:12px}
+  .kicker{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);background:#dff2fb;border:1px solid #bfe6f7;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+  section{padding:72px 0}
+  section[id]{scroll-margin-top:84px}
+  .lead{font-size:1.13rem;color:var(--muted);max-width:660px}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(5,42,66,.94);backdrop-filter:blur(10px);color:#fff}
+  .topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;margin-right:auto}
+  .brand svg{width:34px;height:34px;flex:none}
+  .brand b{font-size:1.28rem;font-weight:800;letter-spacing:-.01em;display:block;line-height:1}
+  .brand small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#9fd8ef;margin-top:3px}
+  .mkt{display:flex;gap:6px}
+  .mkt button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#cfeefb;font-weight:700;font-size:.8rem;padding:7px 12px;border-radius:999px;cursor:pointer;transition:all .2s}
+  .mkt button.on{background:var(--aqua);border-color:var(--aqua);color:var(--abyss)}
+  .callbtn{background:linear-gradient(135deg,var(--cta),var(--cta2));color:#fff;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:999px;font-size:.95rem;white-space:nowrap;box-shadow:0 6px 16px rgba(255,122,26,.4)}
+  .langlink{color:#cfeefb;font-weight:700;font-size:.85rem;text-decoration:none;border-bottom:1px dotted #7fc6e8}
+  .menulink{color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap}
+  .menulink:hover{text-decoration:underline}
+  @media(max-width:760px){.mkt{display:none}.brand small{display:none}}
+  .hero{background:linear-gradient(160deg,var(--abyss) 0%,var(--deep) 46%,var(--brand) 130%);color:#fff;position:relative;overflow:hidden;padding:76px 0 100px}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath fill='%23f4fafd' d='M0 32c180-26 360-26 540-6s360 22 540 8 270-18 360-6v28H0z'/%3E%3C/svg%3E") center/cover no-repeat}
+  .hero .kicker{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.35);color:#bdeaff}
+  .hero h1{color:#fff;font-size:clamp(2.05rem,5.6vw,3.35rem);font-weight:800;max-width:800px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.sub{font-size:clamp(1.04rem,2.4vw,1.27rem);color:#d8f1fc;max-width:680px;margin-top:18px}
+  .hero-cta{display:inline-block;background:linear-gradient(135deg,var(--cta),var(--cta2));color:#fff;text-decoration:none;font-weight:800;font-size:1.15rem;padding:17px 34px;border-radius:14px;margin-top:28px;box-shadow:0 14px 32px rgba(0,0,0,.35)}
+  .hero .micro{margin-top:14px;font-size:.92rem;color:#a9d9f2}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 16px;font-size:.95rem}
+  .chip b{color:#fff;font-size:1.12rem}
+  .chip span{color:#bdeaff}
+  .price-chip{border-color:var(--gold);background:rgba(255,215,94,.13)}
+  .steps{background:linear-gradient(180deg,#fff,var(--foam))}
+  .step{display:flex;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);margin-top:16px;align-items:flex-start}
+  .step .num{flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--aqua));color:#fff;font-weight:800;font-size:1.35rem;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:1.2rem;margin-bottom:6px}
+  .step p{color:var(--muted)}
+  .offer{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px 36px;box-shadow:var(--shadow);margin-top:28px}
+  .offer.dark{background:linear-gradient(155deg,var(--abyss),var(--deep));color:#fff;border:none;box-shadow:var(--shadow-lg)}
+  .offer h2{margin-bottom:10px}
+  .offer.dark h2{color:#fff}
+  .offer .lead{color:var(--muted);max-width:720px}
+  .offer.dark .lead{color:#d8f1fc}
+  .price-big{font-size:clamp(3rem,8vw,4.6rem);font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff}
+  .price-big small{font-size:1.05rem;font-weight:700;color:#bdeaff;letter-spacing:0}
+  .incl2{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin-top:24px;padding:0}
+  @media(max-width:700px){.incl2{grid-template-columns:1fr}}
+  .incl2 li{list-style:none;padding-left:28px;position:relative;color:var(--ink)}
+  .incl2 li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:800}
+  .offer.dark .incl2 li{color:#e6f5fd}
+  .offer.dark .incl2 li::before{color:var(--gold)}
+  .monthly{margin-top:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:16px 20px;color:#e6f5fd}
+  .monthly b{color:var(--gold)}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center}
+  .orderbtn{display:inline-block;background:linear-gradient(135deg,var(--cta),var(--cta2));color:#fff;text-decoration:none;font-weight:800;font-size:1.08rem;padding:15px 28px;border-radius:14px;box-shadow:0 10px 24px rgba(255,122,26,.35)}
+  .paybtn{display:inline-block;background:transparent;border:2px solid var(--brand);color:var(--brand);font-weight:800;padding:13px 24px;border-radius:14px;text-decoration:none}
+  .offer.dark .paybtn{border-color:var(--gold);color:var(--gold)}
+  .bonus{display:inline-block;background:var(--gold);color:#4a3a08;font-weight:800;border-radius:999px;padding:7px 15px;font-size:.88rem;letter-spacing:.02em}
+  .band{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+  @media(max-width:820px){.band{grid-template-columns:1fr}}
+  .band figure{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  .band img{width:100%;height:250px;object-fit:cover;display:block}
+  .band figcaption{padding:14px 18px}
+  .band figcaption b{color:var(--abyss);display:block;margin-bottom:2px}
+  .band figcaption span{color:var(--muted);font-size:.92rem}
+  .imgnote{font-size:.8rem;color:var(--muted);margin-top:14px}
+  .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:30px}
+  @media(max-width:760px){.pgrid{grid-template-columns:1fr}}
+  .pcard{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);align-items:flex-start}
+  .pcard .n{flex:none;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--aqua));color:#fff;font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center}
+  .pcard h3{font-size:1.08rem;margin-bottom:4px}
+  .pcard p{color:var(--muted);font-size:.95rem}
+  .pcard .yield{display:inline-block;margin-top:8px;background:#dff2fb;border:1px solid #bfe6f7;color:var(--deep);font-weight:800;font-size:.82rem;border-radius:999px;padding:4px 12px}
+  .faq{margin-top:26px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:12px;box-shadow:var(--shadow)}
+  .faq summary{font-weight:800;color:var(--abyss);cursor:pointer;font-size:1.02rem}
+  .faq details p{color:var(--muted);margin-top:10px}
+  .formsec{background:linear-gradient(160deg,var(--deep),var(--brand) 140%);color:#fff}
+  .formsec h2{color:#fff}
+  .formsec .lead{color:#d8f1fc}
+  .formcard{background:#fff;color:var(--ink);border-radius:24px;padding:36px 32px;box-shadow:var(--shadow-lg);max-width:680px;margin:34px auto 0}
+  .formcard h3{font-size:1.45rem;margin-bottom:6px}
+  .formcard .sub{color:var(--muted);margin-bottom:8px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:640px){.frow{grid-template-columns:1fr}}
+  label.fl{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px;color:var(--deep)}
+  input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:1rem;font-family:inherit;background:#fbfeff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 4px rgba(53,196,232,.18)}
+  .cta{display:block;width:100%;background:linear-gradient(135deg,var(--cta),var(--cta2));color:#fff;border:none;border-radius:14px;padding:18px;font-size:1.16rem;font-weight:800;cursor:pointer;margin-top:22px;box-shadow:0 12px 26px rgba(255,122,26,.35)}
+  .cta:disabled{opacity:.6;cursor:wait}
+  .formnote{font-size:.83rem;color:var(--muted);margin-top:14px;text-align:center}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  #gracias{display:none;text-align:center;padding:20px 6px}
+  #gracias .big{font-size:2.6rem}
+  #gracias h3{margin:10px 0 8px}
+  #gracias p{color:var(--muted)}
+  footer{background:var(--abyss);color:#a9d9f2;padding:44px 0 54px;font-size:.92rem}
+  footer b{color:#fff}
+  footer a{color:#bdeaff}
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  .fineprint{font-size:.8rem;color:var(--muted);margin-top:12px}
+  @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="en.html" aria-label="US Water">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#35c4e8" d="M16 2C16 2 5 14.5 5 21a11 11 0 0 0 22 0C27 14.5 16 2 16 2Z"/><path fill="none" stroke="#052a42" stroke-width="2.4" stroke-linecap="round" d="M9.5 21.5c2.2-2.4 4.3-2.4 6.5 0s4.3 2.4 6.5 0"/></svg>
+      <span><b>US Water</b><small>Clean water · No runaround</small></span>
+    </a>
+    <nav class="mkt" aria-label="Your city">
+      <button type="button" data-mkt="phx" class="on">Phoenix</button>
+      <button type="button" data-mkt="sa">San Antonio</button>
+      <button type="button" data-mkt="slc">Salt Lake City</button>
+    </nav>
+    <a class="menulink" href="en.html">Home</a>
+    <a class="menulink" href="productos-en.html">Products</a>
+    <a class="menulink" href="jabones-en.html">Soaps</a>
+    <a class="callbtn" data-tel href="tel:+16237778676">☎ <span data-phone>(623) 777-8676</span></a>
+    <a class="langlink" href="jabones.html">ES</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">Pure &amp; Gentle Soaps · Also US Water</span>
+    <h1>The soap your softened water <em>was waiting for.</em></h1>
+    <p class="sub">Pure &amp; Gentle concentrates for the whole home — laundry, dishes, cleaning and personal care — that you mix with water from your own tap. The manufacturer says it plainly: they perform best with conditioned water, because they lather better, rinse better and leave less residue. That's why they go hand in hand with your softener.</p>
+    <a class="hero-cta" href="#line">See the full line →</a>
+    <p class="micro">Already have — or about to order — the Complete Package? Your first supply is <b style="color:#ffd75e">included</b> — <a href="#combo" style="color:#ffd75e;font-weight:700">see how the bonus works</a>.</p>
+    <div class="chips">
+      <div class="chip price-chip"><b>FREE</b> <span>first supply with the $3,998 Package</span></div>
+      <div class="chip"><b>10</b> <span>products for the whole home</span></div>
+      <div class="chip"><b>~4 years</b> <span>of supply through the program's shipments</span></div>
+      <div class="chip"><b data-phone>(623) 777-8676</b> <span>local line in <span data-city>Phoenix</span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- THE FULL LINE -->
+<section id="line" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="kicker">The full line · By category</span>
+    <h2>Ten products. Your whole home covered.</h2>
+    <p class="lead">This is how the program's supply comes (documented contents of the manufacturer's package): every concentrate mixes with your water and yields bottle after bottle. No hauling diluted soap jugs from the store — most of those products are up to 90% water, according to the manufacturer itself.</p>
+    <div class="pgrid">
+      <article class="pcard rv"><div class="n">1</div><div><h3>Laundry detergent</h3><p>Liquid concentrate for all the home's laundry; works in HE and front-loading machines, dosed by the spoonful.</p><span class="yield">24 sachets → up to 768 loads</span></div></article>
+      <article class="pcard rv"><div class="n">2</div><div><h3>Automatic dishwasher soap</h3><p>Concentrated gel for the dishwasher: one teaspoon per normal load.</p><span class="yield">1 quart → 190 dishwasher loads</span></div></article>
+      <article class="pcard rv"><div class="n">3</div><div><h3>Liquid dish soap</h3><p>Concentrate mixed 1:3 with your water in its dispenser bottle.</p><span class="yield">8 sachets → 8 bottles of 16 oz · up to 750 sinkfuls</span></div></article>
+      <article class="pcard rv"><div class="n">4</div><div><h3>All-purpose cleaner</h3><p>For kitchen, bath and surfaces: dilute by strength (light, medium or heavy) for the job.</p><span class="yield">1 pint → 32 bottles of 16 oz</span></div></article>
+      <article class="pcard rv"><div class="n">5</div><div><h3>Deodorizer cleaner</h3><p>Multi-use cleaning with deodorizing for the areas that need it most.</p><span class="yield">1 pint → 32 bottles of 16 oz</span></div></article>
+      <article class="pcard rv"><div class="n">6</div><div><h3>Foaming hand soap</h3><p>Foam ready in its dispenser: 1 part concentrate to 7 parts water.</p><span class="yield">4 sachets → 4 bottles of 16 oz</span></div></article>
+      <article class="pcard rv"><div class="n">7</div><div><h3>Hair shampoo</h3><p>pH-balanced for hair, like every personal-care product in the line.</p><span class="yield">4 sachets → 4 bottles of 16 oz</span></div></article>
+      <article class="pcard rv"><div class="n">8</div><div><h3>Body wash</h3><p>Body care with pH balanced for skin (~5.5, the skin's natural pH).</p><span class="yield">4 sachets → 4 bottles of 16 oz</span></div></article>
+      <article class="pcard rv"><div class="n">9</div><div><h3>Facial bar soap</h3><p>Glycerin bars for facial care.</p><span class="yield">4 bars included</span></div></article>
+      <article class="pcard rv"><div class="n">10</div><div><h3>Oatmeal body bars</h3><p>The line's classic for the whole family's daily bath.</p><span class="yield">Part of the manufacturer's full line</span></div></article>
+    </div>
+    <p class="fineprint">Contents and yields per the manufacturer's official program guide ("6000 Package"). The full Pure &amp; Gentle line also includes a window &amp; surface cleaner and the Anti-Allergen line (hypoallergenic).</p>
+  </div>
+</section>
+
+<!-- MANUFACTURER BENEFITS -->
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <span class="kicker">Benefits · Per the manufacturer</span>
+    <h2>Why water dealers carry this line</h2>
+    <div class="band">
+      <figure class="rv"><img src="assets/media-generation-ducha-cuidado-0-55cc3d26-8317-43b4-94e7-d4e40482eb9e.webp" alt="Woman enjoying the shower, with glossy hair" loading="lazy" decoding="async"><figcaption><b>Personal care</b><span>Shampoo, body wash and soaps with pH balanced for skin and hair.</span></figcaption></figure>
+      <figure class="rv"><img src="assets/media-generation-ninos-agua-cocina-0-cca43813-3e2c-4616-be18-e488fc093ff6.webp" alt="Kids in the kitchen filling a bottle at the tap" loading="lazy" decoding="async"><figcaption><b>The whole home</b><span>Laundry, dishes and daily cleaning with concentrates that last for months.</span></figcaption></figure>
+    </div>
+    <p class="imgnote">Illustrative images of home use. Benefits and figures on this page: published by the manufacturer, Pure &amp; Gentle Inc. (pureandgentlesoap.com).</p>
+    <article class="offer rv">
+      <ul class="incl2">
+        <li><b>Ultra-concentrated:</b> "most cleaning products are up to 90% water — we took that out" (the manufacturer)</li>
+        <li><b>100% plant-based</b>, with ingredients rated 1–2 on the EWG scale and 100% biodegradable</li>
+        <li><b>Leaping Bunny®:</b> never tested on animals; vegan products</li>
+        <li><b>None of what doesn't belong:</b> no phthalates, parabens, polysorbates, silicones, sulfates, artificial dyes or fragrances</li>
+        <li><b>pH-balanced</b> for skin and hair across the personal-care line</li>
+        <li><b>Shelf life up to 5 years</b> — another advantage of concentrates, per the manufacturer</li>
+        <li><b>Made in the USA</b> in an EPA/FDA-registered, carbon-neutral facility (Seguin, Texas)</li>
+        <li><b>Made for conditioned water:</b> the manufacturer recommends softened water for better lather, better rinsing and less residue</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps" style="padding-top:64px;padding-bottom:0">
+  <div class="wrap">
+    <span class="kicker">No runaround · Arrives by mail</span>
+    <h2>How the soaps get to your home</h2>
+    <div class="step rv"><div class="num">1</div><div><h3>Your first supply comes with the Package</h3><p>When we install your Complete Package (softener + RO, $3,998), we register your Pure &amp; Gentle soap supply in your name. You carry nothing: the program ships straight to your home.</p></div></div>
+    <div class="step rv"><div class="num">2</div><div><h3>Pure &amp; Gentle ships them to you</h3><p>The first shipment goes out with your registration; later ones are released with your vouchers from your account, as the manufacturer itself describes. The program's supply covers about 4 years for an average family, in shipments.</p></div></div>
+    <div class="step rv"><div class="num">3</div><div><h3>You reorder only what runs out</h3><p>When a concentrate runs out, you reorder it — with your softened water, every bottle goes further and the soap works the way it should. We confirm the reorder price in writing before any charge.</p></div></div>
+  </div>
+</section>
+
+<!-- COMBO -->
+<section id="combo" style="padding-top:56px">
+  <div class="wrap">
+    <article class="offer dark rv">
+      <span class="bonus">BONUS · First supply of Pure &amp; Gentle soaps, included</span>
+      <h2 style="margin-top:16px">The complete pair: softened water + the soaps that make the most of it</h2>
+      <p class="lead">The softener protects your home and the RO polishes your drinking water. Pure &amp; Gentle soaps close the loop: they're formulated to perform best with exactly that water. That's why the first supply is a bonus with the package — not a loose gift, part of the system.</p>
+      <ul class="incl2">
+        <li>Whole-home softener + reverse osmosis, in a single installation</li>
+        <li>First supply of Pure &amp; Gentle soaps for the whole home, included</li>
+        <li>Published price: no sales visit to learn the number</li>
+        <li>Written warranty, in English and Spanish</li>
+      </ul>
+      <div class="price-big" style="margin-top:24px">$3,998 <small>USD · COMPLETE PACKAGE INSTALLED</small></div>
+      <div class="monthly">Only interested in the soaps for now? Leave your details in the form below and we'll let you know as soon as public reorders open — <b>no commitment and no sales visit</b>.</div>
+      <div class="btnrow">
+        <a class="orderbtn" href="productos-en.html#package">See the Complete Package →</a>
+        <a class="paybtn" href="#order">I'm interested in the soaps</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:8px;padding-bottom:0">
+  <div class="wrap">
+    <span class="kicker">Soap questions</span>
+    <h2>What everyone asks</h2>
+    <div class="faq">
+      <details class="rv"><summary>Are the soaps included, or paid separately?</summary><p>The <b>first supply is included</b> when you buy the Complete Package (softener + RO, $3,998). Later reorders are paid separately, concentrate by concentrate, only when you run out — and we confirm their price in writing before any charge: we're still closing the distributor quote with the manufacturer, and we don't publish a price we haven't signed.</p></details>
+      <details class="rv"><summary>Why these soaps and not the store's?</summary><p>Two reasons the manufacturer itself publishes: they're ultra-concentrated (store cleaners are up to 90% water — you pay for bottled water) and they're formulated to work with conditioned water: with your softener they lather better, rinse better and leave less residue. They're also plant-based, biodegradable and never tested on animals (Leaping Bunny®).</p></details>
+      <details class="rv"><summary>How do I receive my later shipments?</summary><p>Through your program registration: the manufacturer describes it this way — if you have a contract with a water dealer and are eligible for periodic shipments, you redeem your next shipment from your account ("Redeem Voucher") and Pure &amp; Gentle ships it to your home. We help you with the registration on installation day.</p></details>
+      <details class="rv"><summary>Do they work in modern washers (HE / front-load)?</summary><p>Yes. The manufacturer confirms its laundry detergent works in high-efficiency (HE) and front-loading washers, with small spoonful doses by load size.</p></details>
+      <details class="rv"><summary>Can I get the soaps without buying the system?</summary><p>The first supply is the Package's bonus. If you only want the soaps, leave your details in the form and we'll contact you as soon as public reorder sales open — with the price confirmed in writing, like everything we sell.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- INTEREST / ORDER FORM -->
+<section class="formsec" id="order">
+  <div class="wrap">
+    <span class="kicker" style="background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.35);color:#bdeaff">Soaps · Interest registration</span>
+    <h2>Leave your details. We confirm in writing.</h2>
+    <p class="lead">Tell us what you need — the supply with your package, a reorder, or just information — and we'll contact you with a clear next step. No sales visit and no surprise charges.</p>
+    <div class="formcard">
+      <form id="form-pedido" novalidate>
+        <h3>Pure &amp; Gentle Soaps</h3>
+        <p class="sub">Your registration goes straight to US Water with the "soaps" product already selected.</p>
+        <label class="fl" for="o-interes">What do you need?</label>
+        <select id="o-interes" name="interes">
+          <option value="dotacion-con-paquete">I want the Complete Package with the supply included</option>
+          <option value="reorden">I already have the system and want to reorder soaps</option>
+          <option value="solo-jabones">I'm only interested in the soaps for now</option>
+          <option value="informacion">I just want information</option>
+        </select>
+        <div class="frow">
+          <div><label class="fl" for="o-nombre">Full name *</label><input id="o-nombre" name="nombre" type="text" autocomplete="name" required></div>
+          <div><label class="fl" for="o-tel">Phone (mobile) *</label><input id="o-tel" name="telefono" type="tel" autocomplete="tel" required></div>
+        </div>
+        <label class="fl" for="o-email">Email *</label>
+        <input id="o-email" name="email" type="email" autocomplete="email" required>
+        <div class="frow">
+          <div><label class="fl" for="o-ciudad">City / market</label>
+            <select id="o-ciudad" name="mercado">
+              <option value="phoenix">Phoenix, AZ</option>
+              <option value="san-antonio">San Antonio, TX</option>
+              <option value="salt-lake-city">Salt Lake City, UT</option>
+              <option value="otra">Another city</option>
+            </select></div>
+          <div><label class="fl" for="o-zip">ZIP code *</label><input id="o-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required></div>
+        </div>
+        <label class="fl" for="o-dir">Address (for your supply or reorder) *</label>
+        <input id="o-dir" name="direccion" type="text" autocomplete="street-address" required>
+        <label class="fl" for="o-msg">Anything we should know? (optional)</label>
+        <textarea id="o-msg" name="mensaje" rows="3" placeholder="E.g.: my system is already installed, I want to reorder the laundry detergent…"></textarea>
+        <input class="hp" type="text" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="cta" type="submit" id="o-btn">Send my registration →</button>
+        <p class="formnote">By submitting you agree that US Water may contact you by phone, SMS or email about Pure &amp; Gentle soaps and your order. To stop receiving messages reply STOP. Your carrier's rates may apply. No spam and we never sell your data. Submitting is not a charge: any price is confirmed with you in writing first.</p>
+      </form>
+      <div id="gracias" role="status">
+        <div class="big">✅</div>
+        <h3>Registration received!</h3>
+        <p>We'll contact you with the next step in writing — if it's a reorder, with its price confirmed before any charge.<br><br>Questions meanwhile? Call us at <a data-tel href="tel:+16237778676"><span data-phone>(623) 777-8676</span></a> or ask the Drop in the chat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>US Water</b> · Softener, filtration, reverse osmosis and Pure &amp; Gentle soaps for your home, with published prices and no sales visit.</p>
+    <p style="margin-top:8px">Call us: <a data-tel href="tel:+16237778676"><span data-phone>(623) 777-8676</span></a> · <a href="en.html">Home</a> · <a href="productos-en.html">Products</a> · <a href="jabones.html">Versión en español</a></p>
+        <p style="margin-top:18px"><a href="politicas-en.html" style="font-weight:800">Policies &amp; Terms</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var LEAD_ENDPOINT = "https://manitoba-campbell-height-think.trycloudflare.com/lead";
+  var MARKETS = {
+    phx: { phone: "(623) 777-8676", tel: "+16237778676", city: "Phoenix",        form: "phoenix" },
+    sa:  { phone: "(210) 489-6645", tel: "+12104896645", city: "San Antonio",    form: "san-antonio" },
+    slc: { phone: "(385) 581-3456", tel: "+13855813456", city: "Salt Lake City", form: "salt-lake-city" }
+  };
+  var qs = new URLSearchParams(location.search);
+  function setMarket(key){
+    var m = MARKETS[key]; if(!m) return;
+    document.querySelectorAll("[data-phone]").forEach(function(el){ el.textContent = m.phone; });
+    document.querySelectorAll("[data-tel]").forEach(function(el){ el.setAttribute("href", "tel:" + m.tel); });
+    document.querySelectorAll("[data-city]").forEach(function(el){ el.textContent = m.city; });
+    document.querySelectorAll(".mkt button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-mkt") === key); });
+    var sel = document.getElementById("o-ciudad");
+    if(sel) sel.value = m.form;
+    try{ localStorage.setItem("usw-market", key); }catch(e){}
+  }
+  document.querySelectorAll(".mkt button").forEach(function(b){
+    b.addEventListener("click", function(){ setMarket(b.getAttribute("data-mkt")); });
+  });
+  var initial = qs.get("mercado") || "";
+  if(!MARKETS[initial]){ try{ initial = localStorage.getItem("usw-market") || "phx"; }catch(e){ initial = "phx"; } }
+  setMarket(MARKETS[initial] ? initial : "phx");
+
+  var form = document.getElementById("form-pedido");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var btn = document.getElementById("o-btn");
+    function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    var payload = {
+      tipo: "pedido-agua", idioma: "en", mercado_ui: initial,
+      producto: "jabones",
+      interes: val("o-interes"),
+      nombre: val("o-nombre"), telefono: val("o-tel"), email: val("o-email"),
+      mercado: val("o-ciudad"), zip: val("o-zip"), direccion: val("o-dir"),
+      mensaje: val("o-msg"),
+      empresa_web: form.querySelector('input[name="empresa_web"]').value,
+      utm_source: qs.get("utm_source") || "", utm_medium: qs.get("utm_medium") || "",
+      utm_campaign: qs.get("utm_campaign") || "", utm_content: qs.get("utm_content") || ""
+    };
+    if(!payload.nombre || !payload.telefono || !payload.email || !payload.zip || !payload.direccion){
+      alert("Required fields are missing: full name, phone, email, ZIP and address."); return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)){ alert("Please check your email address."); return; }
+    btn.disabled = true; btn.textContent = "Sending…";
+    fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(d){
+        if(d && d.ok){ form.style.display = "none"; document.getElementById("gracias").style.display = "block"; }
+        else { btn.disabled = false; btn.textContent = "Send my registration →"; alert("We couldn't send your registration. Call us and we'll take it by phone."); }
+      })
+      .catch(function(){ btn.disabled = false; btn.textContent = "Send my registration →"; alert("We couldn't send your registration. Call us and we'll take it by phone."); });
+  });
+
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+<style>
+/* ===== THE DROP — custom chat button (replaces Chatwoot's standard bubble) ===== */
+.gota-chat-btn{position:fixed;right:20px;bottom:20px;z-index:2147483647;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;font:inherit;transition:opacity .25s ease,transform .25s ease}
+.gota-chat-btn:focus-visible{outline:3px solid var(--aqua,#35c4e8);outline-offset:3px;border-radius:999px}
+.gota-pill{background:#fff;color:var(--deep,#07395c);font-weight:700;font-size:14px;line-height:1;padding:11px 15px;border-radius:999px;border:1px solid var(--line,#d7e9f2);box-shadow:0 8px 24px rgba(5,42,66,.20);white-space:nowrap}
+.gota-face{position:relative;flex:0 0 auto;width:64px;height:64px;border-radius:50%;transition:transform .25s ease}
+.gota-face img{display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 10px 28px rgba(5,42,66,.35)}
+.gota-face::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--aqua,#35c4e8);animation:gotaPulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes gotaPulse{0%{transform:scale(1);opacity:.75}70%{transform:scale(1.45);opacity:0}100%{transform:scale(1.45);opacity:0}}
+.gota-chat-btn:hover .gota-face{transform:translateY(-2px) scale(1.05)}
+.gota-face::before{content:"✕";position:absolute;top:-5px;right:-5px;z-index:2;width:24px;height:24px;border-radius:50%;background:var(--deep,#07395c);color:#fff;font-size:12px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 4px 12px rgba(5,42,66,.35);opacity:0;transform:scale(.4);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.gota-chat-btn.gota-open .gota-face::before{opacity:1;transform:scale(1)}
+.gota-chat-btn.gota-open .gota-face::after{animation:none;opacity:0}
+@media (max-width:560px){.gota-chat-btn{right:16px;bottom:16px}.gota-pill{display:none}.gota-face,.gota-face img{width:60px;height:60px}}
+@media (max-width:668px){.gota-chat-btn.gota-open{top:10px;right:12px;bottom:auto}.gota-chat-btn.gota-open .gota-face,.gota-chat-btn.gota-open .gota-face img{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){.gota-face::after{animation:none}.gota-chat-btn,.gota-face{transition:none}}
+</style>
+<button id="gotaChatBtn" class="gota-chat-btn" type="button" aria-label="Open the chat — ask the Drop, our assistant">
+  <span class="gota-pill">Questions? Ask the Drop</span>
+  <span class="gota-face"><img src="assets/gota-mascota.webp" alt="" width="64" height="64" loading="lazy"></span>
+</button>
+<!-- US Water chat (Chatwoot) — the assistant answers questions and educates about water; the conversation reaches our inbox. -->
+<script>
+  window.chatwootSettings={hideMessageBubble:true,position:"right",type:"standard",launcherTitle:"Ask the Drop"};
+  (function(d,t) {
+    var BASE_URL="https://shoes-routines-guards-correspondence.trycloudflare.com";
+    var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+    g.src=BASE_URL+"/packs/js/sdk.js";
+    g.async = true;
+    s.parentNode.insertBefore(g,s);
+    g.onload=function(){
+      window.chatwootSDK.run({
+        websiteToken: 'BLHjaC2m2PYWkr2ZqEjg7M4E',
+        baseUrl: BASE_URL,
+        locale: 'en',
+        launcherTitle: 'Ask the Drop'
+      })
+    }
+  })(document,"script");
+</script>
+<script>
+/* The Drop opens AND closes the chat (toggle); it never hides — it is the close control. */
+(function(){
+  var btn=document.getElementById("gotaChatBtn");
+  if(!btn) return;
+  var pill=btn.querySelector(".gota-pill");
+  var pillText=pill?pill.textContent:"";
+  btn.addEventListener("click",function(){ if(window.$chatwoot) window.$chatwoot.toggle(); });
+  window.addEventListener("chatwoot:opened",function(){ btn.classList.add("gota-open"); btn.setAttribute("aria-label","Close the chat"); if(pill) pill.textContent="Close"; });
+  window.addEventListener("chatwoot:closed",function(){ btn.classList.remove("gota-open"); btn.setAttribute("aria-label","Open the chat — ask the Drop, our assistant"); if(pill) pill.textContent=pillText; });
+})();
+</script>
+</body>
+</html>
