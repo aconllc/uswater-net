@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — US Water</title>
+<meta name="robots" content="noindex">
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background:#062A3F; color:#F4F1E8; min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; box-sizing:border-box; }
+  .card { max-width:520px; }
+  .code { font-size:84px; font-weight:800; color:#7FD4F7; line-height:1; margin:0; }
+  h1 { font-size:24px; margin:16px 0 8px; }
+  p { opacity:.85; margin:0 0 24px; }
+  .btn { display:inline-block; margin:4px; padding:12px 22px; border-radius:999px; background:#7FD4F7; color:#062A3F; font-weight:700; text-decoration:none; }
+  .btn.ghost { background:transparent; color:#7FD4F7; border:2px solid #7FD4F7; }
+  .lang { margin-bottom:20px; font-size:14px; }
+  .lang button { background:none; border:none; color:#7FD4F7; font-weight:700; cursor:pointer; font-size:14px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="lang"><button onclick="setLang('es')">ES</button> | <button onclick="setLang('en')">EN</button></div>
+    <p class="code">404</p>
+    <h1 data-es="Esta página no existe" data-en="This page doesn't exist">Esta página no existe</h1>
+    <p data-es="El enlace cambió o nunca existió. Lo que buscas está a un toque:" data-en="The link moved or never existed. What you need is one tap away:">El enlace cambió o nunca existió. Lo que buscas está a un toque:</p>
+    <div>
+      <a class="btn" href="/">Inicio / Home</a>
+      <a class="btn" href="/productos.html">Productos / Products</a>
+      <a class="btn" href="/politicas.html">Políticas / Policies</a>
+    </div>
+  </div>
+<script>
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-es]').forEach(function(el) { el.textContent = el.dataset[l]; });
+  }
+  if ((navigator.language || 'es').toLowerCase().indexOf('en') === 0) setLang('en');
+</script>
+</body>
+</html>
