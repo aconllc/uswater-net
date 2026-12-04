@@ -733,6 +733,48 @@
   </div>
 </section>
 
+<!-- ===== THE WATER BULLETIN — alerts strip (reads noticias.json, rotates headlines) ===== -->
+<style>
+  .alertas-strip{background:var(--abyss);color:#fff;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+  .alertas-strip .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .alertas-label{font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--abyss);background:var(--gold);padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .alertas-link{color:#fff;font-weight:700;text-decoration:none;font-size:1.02rem;transition:opacity .3s}
+  .alertas-link:hover{text-decoration:underline}
+  .alertas-link.alertas-fade{opacity:0}
+  .alertas-todas{margin-left:auto;color:#9fd8ef;font-weight:700;font-size:.88rem;text-decoration:none;border-bottom:1px dotted #7fc6e8;white-space:nowrap}
+</style>
+<div class="alertas-strip" id="alertas-strip" style="display:none">
+  <div class="wrap">
+    <span class="alertas-label">Water alerts</span>
+    <a class="alertas-link" id="alertas-link" href="noticias-en.html"></a>
+    <a class="alertas-todas" href="noticias-en.html">See all →</a>
+  </div>
+</div>
+<script>
+(function(){
+  var strip = document.getElementById("alertas-strip");
+  var link = document.getElementById("alertas-link");
+  if (!strip || !link) return;
+  fetch("noticias.json", { cache: "no-cache" })
+    .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function(data){
+      if (!Array.isArray(data) || !data.length) return;
+      var i = 0;
+      link.textContent = data[0].titulo_en + " — " + data[0].fuente;
+      strip.style.display = "block";
+      if (data.length > 1) setInterval(function(){
+        i = (i + 1) % data.length;
+        link.classList.add("alertas-fade");
+        setTimeout(function(){
+          link.textContent = data[i].titulo_en + " — " + data[i].fuente;
+          link.classList.remove("alertas-fade");
+        }, 300);
+      }, 5000);
+    })
+    .catch(function(){ /* if it doesn't load, the strip simply doesn't appear */ });
+})();
+</script>
+
 <footer>
   <div class="wrap">
     <p><b>US Water</b> — whole-home water filtration and softening. Published price, no pressure visits.</p>

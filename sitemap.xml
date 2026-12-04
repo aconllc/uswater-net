@@ -73,4 +73,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://uswater.net/politicas-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uswater.net/"/>
   </url>
+  <url>
+    <loc>https://uswater.net/noticias.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://uswater.net/noticias.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uswater.net/noticias-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uswater.net/noticias.html"/>
+  </url>
+  <url>
+    <loc>https://uswater.net/noticias-en.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://uswater.net/noticias.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://uswater.net/noticias-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uswater.net/noticias.html"/>
+  </url>
 </urlset>

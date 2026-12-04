@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<!--
+  BOLETÍN DEL AGUA — US Water (2026-12-04)
+  Noticias reales de contaminación, avisos oficiales y estudios sobre el agua,
+  cada una con su fuente citada. Los datos viven en noticias.json (mismo origen);
+  esta página los lee con fetch y los renderiza. Se actualiza semanalmente.
+  Suscripción: POST JSON tipo "boletin-agua" al mismo LEAD_ENDPOINT de index.html.
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boletín del Agua — avisos y estudios reales sobre el agua | US Water</title>
+<meta name="description" content="Noticias reales de contaminación, avisos oficiales y estudios sobre el agua potable, cada una con su fuente citada. Boletín del Agua de US Water, Phoenix.">
+<link rel="canonical" href="https://uswater.net/noticias.html">
+<link rel="alternate" hreflang="es" href="https://uswater.net/noticias.html">
+<link rel="alternate" hreflang="en" href="https://uswater.net/noticias-en.html">
+<link rel="alternate" hreflang="x-default" href="https://uswater.net/noticias.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="US Water">
+<meta property="og:title" content="Boletín del Agua — US Water">
+<meta property="og:description" content="Noticias reales de contaminación, avisos oficiales y estudios sobre el agua, con su fuente citada.">
+<meta property="og:url" content="https://uswater.net/noticias.html">
+<meta property="og:locale" content="es_US">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a86c9' d='M16 2C16 2 5 14.5 5 21a11 11 0 0 0 22 0C27 14.5 16 2 16 2Z'/%3E%3Cpath fill='none' stroke='%23eaf6fc' stroke-width='2.4' stroke-linecap='round' d='M9.5 21.5c2.2-2.4 4.3-2.4 6.5 0s4.3 2.4 6.5 0'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --abyss:#052a42; --deep:#07395c; --brand:#0a86c9; --aqua:#35c4e8; --foam:#eaf6fc;
+    --gold:#ffd75e; --cta:#ff7a1a; --cta2:#ff9440; --ink:#12242f; --muted:#54687a;
+    --line:#d7e9f2; --card:#ffffff; --bg:#f4fafd;
+    --shadow:0 1px 2px rgba(5,42,66,.06),0 14px 34px -14px rgba(5,42,66,.25);
+    --shadow-lg:0 2px 6px rgba(5,42,66,.08),0 30px 60px -20px rgba(5,42,66,.45);
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em;color:var(--abyss)}
+  h2{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:800;margin-bottom:12px}
+  .kicker{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);background:#dff2fb;border:1px solid #bfe6f7;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+  section{padding:56px 0}
+  .lead{font-size:1.13rem;color:var(--muted);max-width:700px}
+  /* ---------- Barra superior ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(5,42,66,.94);backdrop-filter:blur(10px);color:#fff}
+  .topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;margin-right:auto}
+  .brand svg{width:34px;height:34px;flex:none}
+  .brand b{font-size:1.28rem;font-weight:800;letter-spacing:-.01em;display:block;line-height:1}
+  .brand small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#9fd8ef;margin-top:3px}
+  .menulink{color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap}
+  .menulink:hover{text-decoration:underline}
+  .langlink{color:#cfeefb;font-weight:700;font-size:.85rem;text-decoration:none;border-bottom:1px dotted #7fc6e8}
+  @media(max-width:760px){.brand small{display:none}}
+  /* ---------- Encabezado ---------- */
+  .hero{background:linear-gradient(160deg,var(--abyss) 0%,var(--deep) 46%,var(--brand) 130%);color:#fff;position:relative;overflow:hidden;padding:64px 0 84px}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath fill='%23f4fafd' d='M0 32c180-26 360-26 540-6s360 22 540 8 270-18 360-6v28H0z'/%3E%3C/svg%3E") center/cover no-repeat}
+  .hero .kicker{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.35);color:#bdeaff}
+  .hero h1{color:#fff;font-size:clamp(2.05rem,5.6vw,3.35rem);font-weight:800;max-width:780px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.sub{font-size:clamp(1.04rem,2.4vw,1.27rem);color:#d8f1fc;max-width:680px;margin-top:18px}
+  /* ---------- Noticia destacada (rotación) ---------- */
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:34px 34px 26px;position:relative;overflow:hidden}
+  .feat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--aqua),var(--brand))}
+  .feat .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--abyss);background:var(--gold);padding:5px 12px;border-radius:999px}
+  .fecha{font-size:.85rem;font-weight:700;color:var(--muted)}
+  .feat h3{font-size:clamp(1.45rem,3.4vw,2.05rem);font-weight:800;margin-bottom:12px}
+  .feat p{font-size:1.06rem;color:#33505f;max-width:820px}
+  .fuente{margin-top:16px;font-size:.92rem;color:var(--muted)}
+  .fuente a{color:var(--brand);font-weight:800;text-decoration:none}
+  .fuente a:hover{text-decoration:underline}
+  .feat-nav{display:flex;align-items:center;gap:14px;margin-top:22px}
+  .arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--foam);color:var(--abyss);font-size:1.25rem;font-weight:800;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .arrow:hover{background:var(--aqua);border-color:var(--aqua)}
+  .dots{display:flex;gap:8px;margin:0 auto}
+  .dot{width:10px;height:10px;border-radius:50%;border:0;background:#c4dfec;cursor:pointer;padding:0;transition:all .2s}
+  .dot.on{background:var(--brand);transform:scale(1.25)}
+  .fade{animation:featin .45s ease}
+  @keyframes featin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none}}
+  /* ---------- Lista de noticias ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .news-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .news-card .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+  .news-card .tag{background:#dff2fb;color:var(--brand)}
+  .news-card h3{font-size:1.22rem;font-weight:800;margin-bottom:8px}
+  .news-card p{color:#33505f;font-size:.99rem;flex:1}
+  .news-card .fuente{margin-top:14px}
+  .vacio{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--muted);font-weight:600}
+  /* ---------- Suscripción ---------- */
+  .subs{background:linear-gradient(150deg,var(--abyss),var(--deep) 60%,var(--brand) 140%);border-radius:22px;color:#fff;padding:38px 34px;box-shadow:var(--shadow-lg)}
+  .subs h2{color:#fff}
+  .subs p{color:#d8f1fc;max-width:640px}
+  .subs form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-top:22px;align-items:start}
+  @media(max-width:860px){.subs form{grid-template-columns:1fr}}
+  .subs label{display:block;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:#bdeaff;margin-bottom:6px}
+  .subs input[type="text"],.subs input[type="email"]{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:1rem;font-family:inherit}
+  .subs input::placeholder{color:#9fc6da}
+  .subs .consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:#d8f1fc}
+  .subs .consent input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--cta)}
+  .subs button{background:linear-gradient(135deg,var(--cta),var(--cta2));color:#fff;border:0;font-weight:800;font-size:1rem;padding:14px 26px;border-radius:12px;cursor:pointer;box-shadow:0 10px 24px rgba(255,122,26,.4);white-space:nowrap;align-self:end}
+  .subs button:disabled{opacity:.6;cursor:wait}
+  .form-msg{grid-column:1/-1;font-weight:700;font-size:.98rem;display:none}
+  .form-msg.ok{color:#aef0c1}
+  .form-msg.err{color:#ffc4c4}
+  /* ---------- CTA kit + nota ---------- */
+  .kit-cta{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+  .kit-cta h3{font-size:1.35rem;font-weight:800;max-width:560px}
+  .kit-cta p{color:var(--muted);max-width:560px;margin-top:6px}
+  .btn-cta{display:inline-block;background:linear-gradient(135deg,var(--cta),var(--cta2));color:#fff;text-decoration:none;font-weight:800;padding:15px 28px;border-radius:14px;box-shadow:0 12px 26px rgba(255,122,26,.35);white-space:nowrap}
+  .honest{margin-top:26px;font-size:.95rem;color:var(--muted);border-left:4px solid var(--gold);background:#fffdf3;padding:16px 20px;border-radius:0 14px 14px 0}
+  footer{background:var(--abyss);color:#cfeefb;padding:36px 0;margin-top:8px}
+  footer a{color:#fff}
+</style>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="US Water — página principal">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#35c4e8" d="M16 2C16 2 5 14.5 5 21a11 11 0 0 0 22 0C27 14.5 16 2 16 2Z"/><path fill="none" stroke="#052a42" stroke-width="2.4" stroke-linecap="round" d="M9.5 21.5c2.2-2.4 4.3-2.4 6.5 0s4.3 2.4 6.5 0"/></svg>
+      <span><b>US Water</b><small>Agua limpia · Sin vueltas</small></span>
+    </a>
+    <a class="menulink" href="index.html">← Página principal</a>
+    <a class="langlink" href="noticias-en.html">EN</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">US Water · Información pública</span>
+    <h1>Boletín del <em>Agua</em></h1>
+    <p class="sub">Noticias reales de contaminación, avisos oficiales y estudios sobre el agua, con su fuente citada. Sin inventar nada: lo que salió, tal como salió.</p>
+  </div>
+</div>
+
+<section aria-label="Noticia destacada">
+  <div class="wrap">
+    <div class="feat" id="feat">
+      <div id="feat-body">
+        <p class="fecha">Cargando las noticias…</p>
+      </div>
+      <div class="feat-nav" id="feat-nav" style="display:none">
+        <button class="arrow" id="feat-prev" type="button" aria-label="Noticia anterior">‹</button>
+        <div class="dots" id="feat-dots" role="tablist" aria-label="Elegir noticia destacada"></div>
+        <button class="arrow" id="feat-next" type="button" aria-label="Noticia siguiente">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Todas las noticias" style="padding-top:0">
+  <div class="wrap">
+    <h2>Todas las noticias</h2>
+    <p class="lead">Cada aviso y cada estudio, en orden de fecha, con el enlace a su fuente original.</p>
+    <div class="grid" id="news-grid"></div>
+    <div class="vacio" id="news-empty" style="display:none">Por el momento no pudimos cargar las noticias. Vuelve a intentarlo en unos minutos.</div>
+  </div>
+</section>
+
+<section aria-label="Suscripción al boletín" style="padding-top:0">
+  <div class="wrap">
+    <div class="subs">
+      <h2>Recibe el Boletín del Agua</h2>
+      <p>Cuando salga un aviso oficial o un estudio nuevo sobre el agua, te lo mandamos por correo. Sin spam y sin vender tus datos.</p>
+      <form id="form-boletin" novalidate>
+        <div>
+          <label for="b-nombre">Tu nombre *</label>
+          <input type="text" id="b-nombre" name="nombre" autocomplete="name" placeholder="Ej. María López" required>
+        </div>
+        <div>
+          <label for="b-email">Tu correo electrónico *</label>
+          <input type="email" id="b-email" name="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+        </div>
+        <button type="submit" id="btn-boletin">Suscribirme →</button>
+        <label class="consent" for="b-consent">
+          <input type="checkbox" id="b-consent" required>
+          <span>Acepto recibir el Boletín del Agua de US Water por correo electrónico. Puedo cancelar cuando quiera.</span>
+        </label>
+        <p class="form-msg" id="boletin-ok" role="status">✅ Listo — ya estás en la lista del boletín. Te llegará el próximo aviso que publiquemos.</p>
+        <p class="form-msg err" id="boletin-err" role="alert">Algo falló al suscribirte. Revisa tus datos y tu conexión, e inténtalo otra vez.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Kit de prueba" style="padding-top:0">
+  <div class="wrap">
+    <div class="kit-cta">
+      <div>
+        <h3>¿Y tu agua cómo está?</h3>
+        <p>Las noticias cuentan lo que pasa en otras ciudades. La única forma de saber qué trae el agua de tu casa es medirla: pide tu kit de prueba por correo y que lo analice un laboratorio independiente.</p>
+      </div>
+      <a class="btn-cta" href="index.html#kit">Pedir mi kit de prueba →</a>
+    </div>
+    <p class="honest"><b>Nota de honestidad:</b> Publicamos el aviso tal como salió, con su fuente. Un suavizador no desinfecta; cada contaminante pide su solución.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>US Water</b> — filtración y suavización de agua para toda la casa. Precio publicado, sin visitas de presión.</p>
+    <p style="margin-top:10px">Phoenix, AZ · <a href="tel:+16237778676">(623) 777-8676</a> &nbsp;|&nbsp; San Antonio, TX · <a href="tel:+12104896645">(210) 489-6645</a> &nbsp;|&nbsp; Salt Lake City, UT · <a href="tel:+13855813456">(385) 581-3456</a></p>
+    <p style="margin-top:18px"><a href="politicas.html" style="font-weight:800">Políticas y términos</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var LEAD_ENDPOINT = "https://manitoba-campbell-height-think.trycloudflare.com/lead"; // TEMPORAL (túnel) — mismo endpoint que index.html
+  var LANG = "es";
+  var ROTATE_MS = 6500;
+
+  function fmtFecha(iso){
+    var d = new Date(iso + "T12:00:00Z");
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString("es-US", { year:"numeric", month:"long", day:"numeric", timeZone:"UTC" });
+  }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function fuenteLinea(item){
+    var p = el("p", "fuente");
+    p.appendChild(document.createTextNode("Fuente: "));
+    var a = el("a", null, item.fuente);
+    a.href = item.url; a.target = "_blank"; a.rel = "noopener";
+    p.appendChild(a);
+    return p;
+  }
+  function metaLinea(item){
+    var m = el("div", "meta");
+    m.appendChild(el("span", "tag", item["tag_" + LANG]));
+    m.appendChild(el("span", "fecha", fmtFecha(item.fecha)));
+    return m;
+  }
+
+  var items = [], idx = 0, timer = null;
+  var featBody = document.getElementById("feat-body");
+  var featNav = document.getElementById("feat-nav");
+  var dotsBox = document.getElementById("feat-dots");
+
+  function renderFeat(){
+    var item = items[idx];
+    featBody.innerHTML = "";
+    var box = el("div", "fade");
+    box.appendChild(metaLinea(item));
+    box.appendChild(el("h3", null, item["titulo_" + LANG]));
+    box.appendChild(el("p", null, item["texto_" + LANG]));
+    box.appendChild(fuenteLinea(item));
+    featBody.appendChild(box);
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i === idx);
+  }
+  function go(n){
+    idx = (n + items.length) % items.length;
+    renderFeat();
+  }
+  function startTimer(){
+    stopTimer();
+    timer = setInterval(function(){ go(idx + 1); }, ROTATE_MS);
+  }
+  function stopTimer(){ if (timer) { clearInterval(timer); timer = null; } }
+
+  function renderAll(data){
+    items = data;
+    /* Destacada rotando */
+    dotsBox.innerHTML = "";
+    items.forEach(function(_, i){
+      var d = el("button", "dot");
+      d.type = "button";
+      d.setAttribute("aria-label", "Noticia " + (i + 1));
+      d.addEventListener("click", function(){ go(i); startTimer(); });
+      dotsBox.appendChild(d);
+    });
+    featNav.style.display = items.length > 1 ? "flex" : "none";
+    go(0);
+    if (items.length > 1) startTimer();
+    var feat = document.getElementById("feat");
+    feat.addEventListener("mouseenter", stopTimer);
+    feat.addEventListener("mouseleave", startTimer);
+    feat.addEventListener("focusin", stopTimer);
+    feat.addEventListener("focusout", startTimer);
+    document.getElementById("feat-prev").addEventListener("click", function(){ go(idx - 1); startTimer(); });
+    document.getElementById("feat-next").addEventListener("click", function(){ go(idx + 1); startTimer(); });
+    /* Lista completa */
+    var grid = document.getElementById("news-grid");
+    grid.innerHTML = "";
+    items.forEach(function(item){
+      var card = el("article", "news-card");
+      card.appendChild(metaLinea(item));
+      card.appendChild(el("h3", null, item["titulo_" + LANG]));
+      card.appendChild(el("p", null, item["texto_" + LANG]));
+      card.appendChild(fuenteLinea(item));
+      grid.appendChild(card);
+    });
+  }
+
+  fetch("noticias.json", { cache: "no-cache" })
+    .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function(data){
+      if (!Array.isArray(data) || !data.length) throw new Error("sin datos");
+      renderAll(data);
+    })
+    .catch(function(){
+      featBody.innerHTML = "";
+      featBody.appendChild(el("p", "fecha", "Por el momento no pudimos cargar las noticias. Vuelve a intentarlo en unos minutos."));
+      document.getElementById("news-empty").style.display = "block";
+    });
+
+  /* Suscripción al boletín */
+  var form = document.getElementById("form-boletin");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nombre = document.getElementById("b-nombre").value.trim();
+    var email = document.getElementById("b-email").value.trim();
+    var consent = document.getElementById("b-consent").checked;
+    var okMsg = document.getElementById("boletin-ok");
+    var errMsg = document.getElementById("boletin-err");
+    okMsg.style.display = "none"; errMsg.style.display = "none";
+    if (!nombre || !email || !consent) { errMsg.style.display = "block"; return; }
+    var btn = document.getElementById("btn-boletin");
+    btn.disabled = true; btn.textContent = "Enviando…";
+    var payload = { tipo: "boletin-agua", idioma: "es", nombre: nombre, email: email, consentimiento: "si" };
+    fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){
+        if (!r.ok || !d.ok) throw new Error("send failed");
+        form.reset();
+        btn.disabled = false; btn.textContent = "Suscribirme →";
+        okMsg.style.display = "block";
+      }); })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = "Suscribirme →";
+        errMsg.style.display = "block";
+      });
+  });
+})();
+</script>
+</body>
+</html>
