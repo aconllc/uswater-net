@@ -91,4 +91,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://uswater.net/noticias-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://uswater.net/noticias.html"/>
   </url>
+  <url>
+    <loc>https://uswater.net/dureza-phoenix.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://uswater.net/dureza-phoenix.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uswater.net/dureza-phoenix.html"/>
+  </url>
+  <url>
+    <loc>https://uswater.net/costo-suavizador-phoenix.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://uswater.net/costo-suavizador-phoenix.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://uswater.net/costo-suavizador-phoenix.html"/>
+  </url>
 </urlset>
