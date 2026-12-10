@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Response>
   <Dial callerId="+13855813456" record="record-from-answer-callee-dual" timeout="30">
-    <Number url="https://uswater.net/texml/whisper-acon-v1.xml" method="GET">+16028584755</Number>
+    <Number url="https://cdn.jsdelivr.net/gh/aconllc/uswater-net@fd8f0bd614ae0543eb68e5a896aea6f7cae5b601/texml/whisper-acon-v1.xml" method="GET">+16028584755</Number>
   </Dial>
   <Say language="es-MX">La llamada no se completó.</Say>
   <Hangup/>
