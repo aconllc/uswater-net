@@ -202,6 +202,44 @@
   .ocard p{color:var(--muted);font-size:.97rem}
   .proofnote{font-size:.88rem;color:var(--muted);margin-top:16px}
   @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- Planes de cuidado (suscripción) ---------- */
+.plans{background:linear-gradient(165deg,var(--abyss) 0%,var(--deep) 55%,#0a5d8f 130%);color:#fff;position:relative;overflow:hidden}
+.plans::before{content:"";position:absolute;inset:auto -10% -55% 45%;height:420px;background:radial-gradient(closest-side,rgba(53,196,232,.35),transparent);pointer-events:none}
+.plans h2{color:#fff;font-size:clamp(2rem,4.6vw,3rem)}
+.plans .lead{color:#d8f1fc}
+.plans .kicker{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.35);color:#bdeaff}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px;align-items:stretch;position:relative}
+@media(max-width:900px){.plan-grid{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}}
+.plan{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;backdrop-filter:blur(6px)}
+.plan.featured{background:#fff;color:var(--ink);border:2px solid var(--gold);box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:translateY(-10px)}
+@media(max-width:900px){.plan.featured{transform:none}}
+.plan .tag{font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)}
+.plan.featured .tag{color:var(--brand)}
+.plan h3{color:#fff;font-size:1.35rem;margin:8px 0 4px}
+.plan.featured h3{color:var(--abyss)}
+.plan .who{color:#bdeaff;font-size:.95rem;min-height:44px}
+.plan.featured .who{color:var(--muted)}
+.plan .price{font-size:3.1rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin:16px 0 2px;color:#fff}
+.plan.featured .price{color:var(--abyss)}
+.plan .price small{font-size:1rem;font-weight:700;letter-spacing:0;color:#bdeaff}
+.plan.featured .price small{color:var(--muted)}
+.plan .per{font-size:.86rem;color:#9fd8ef;margin-bottom:18px}
+.plan.featured .per{color:var(--muted)}
+.plan ul{list-style:none;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.18);display:grid;gap:11px;margin-bottom:26px}
+.plan.featured ul{border-top-color:var(--line)}
+.plan li{padding-left:28px;position:relative;color:#e6f5fd;font-size:.98rem}
+.plan.featured li{color:var(--ink)}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.plan.featured li::before{color:var(--brand)}
+.plan .plan-cta{margin-top:auto;display:block;text-align:center;text-decoration:none;font-weight:800;font-size:1.05rem;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;transition:transform .2s,background .2s}
+.plan .plan-cta:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.plan.featured .plan-cta{background:linear-gradient(135deg,var(--cta),var(--cta2));border:none;color:#fff;box-shadow:0 12px 26px rgba(255,122,26,.35)}
+.plan .badge{align-self:flex-start;background:var(--gold);color:var(--abyss);font-weight:800;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.plans .fine{margin-top:28px;color:#bdeaff;font-size:.92rem;max-width:860px;position:relative}
+.plans .fine b{color:#fff}
+.plans .fine a{color:var(--gold);font-weight:800}
+@media (prefers-reduced-motion: reduce){.plan .plan-cta{transition:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -381,7 +419,7 @@
    "name": "¿Puedo suscribirme a la sal, los filtros y el mantenimiento?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Sí: sal por suscripción que te llega programada según el consumo de tu sistema, filtros del RO cambiados en su fecha y una revisión anual de tu sistema. Cada servicio se cotiza por escrito según tu sistema y tu consumo, antes de activarlo. Actívalos en el chat o por teléfono — mira la sección de Servicios y suscripciones."
+    "text": "Sí: sal por suscripción que te llega programada según el consumo de tu sistema, filtros del RO cambiados en su fecha y una revisión anual de tu sistema. Planes publicados: Esencial $29/mes, Total $49/mes y Total + Garantía $59/mes, mes a mes sin contrato. Actívalos en línea, en el chat o por teléfono — mira la sección de Servicios y suscripciones."
    }
   }
  ]
@@ -402,7 +440,7 @@
       <button type="button" data-mkt="slc">Salt Lake City</button>
     </nav>
     <a class="menulink" href="#productos">Productos</a>
-    <a class="menulink svc" href="#servicios">Servicios</a>
+    <a class="menulink svc" href="#planes">Planes</a>
     <a class="callbtn" data-tel href="tel:+16237778676">☎ <span data-phone>(623) 777-8676</span></a>
     <a class="langlink" href="en.html">EN</a>
   </div>
@@ -607,44 +645,8 @@
   </div>
 </section>
 
-<!-- SERVICIOS Y SUSCRIPCIONES -->
-<style>
-@media(max-width:560px){.menulink.svc{display:none}}
-</style>
-<section id="servicios">
-  <div class="wrap">
-    <span class="kicker">Servicios y suscripciones · Después de la instalación</span>
-    <h2>Tu sistema se cuida solo</h2>
-    <p class="lead">Instalar el sistema es el principio. Lo que lo mantiene rindiendo — la sal, los filtros, la revisión anual — también te puede llegar solo, como el kit: sin visitas de ventas y sin que lleves la cuenta de nada.</p>
-    <div class="grid3">
-      <article class="pain rv">
-        <div class="n">Suscripción · Sal</div>
-        <h3>Sal que llega sola</h3>
-        <p>Tu suavizador trabaja con sal, y quedarse sin sal es quedarse sin agua suave. Con la suscripción, la sal te llega a tu casa programada según el consumo de tu sistema: no cargas bolsas de la tienda ni tienes que acordarte de revisar el tanque.</p>
-        <p class="fix">La constancia la ponemos nosotros: tú solo abres la puerta.</p>
-        <a class="prod-cta" href="#servicios" data-chat>Actívalo por el chat →</a>
-      </article>
-      <article class="pain rv">
-        <div class="n">Suscripción · Filtros del RO</div>
-        <h3>Filtros cambiados en su fecha</h3>
-        <p>El RO rinde lo que rinden sus filtros. Cuando toca cambio, te avisamos antes y el filtro nuevo te llega — o queda instalado — en su fecha. Tu primer cambio ya quedó agendado desde el día de la venta; la suscripción mantiene todos los siguientes sin que lleves la cuenta.</p>
-        <p class="fix">Agua de tomar al 100%, sin calendarios pegados en el refri.</p>
-        <a class="prod-cta" href="#servicios" data-chat>Actívalo por el chat →</a>
-      </article>
-      <article class="pain rv">
-        <div class="n">Servicio · Una vez al año</div>
-        <h3>Revisión anual de tu sistema</h3>
-        <p>Una visita al año para revisar tu suavizador — y tu RO, si lo tienes —: niveles, ajustes y el estado general del equipo. Lo que encontremos te lo explicamos en español y te lo dejamos por escrito.</p>
-        <p class="fix">El cuidado que alarga la vida de tu sistema, agendado por nosotros.</p>
-        <a class="prod-cta" href="#servicios" data-chat>Actívalo por el chat →</a>
-      </article>
-    </div>
-    <div class="honest rv">
-      <b>La letra clara de los servicios:</b> cada servicio se cotiza por escrito según tu sistema y tu consumo, antes de activarlo — por eso aquí no ves un precio único. Y sin sorpresas: te avisamos antes de cada entrega o visita y tú confirmas. Si tu RO lo instalamos nosotros, su primer cambio de filtros ya quedó agendado desde el día de la venta; la suscripción mantiene todos los siguientes.
-    </div>
-    <p class="proofnote">¿Ya eres cliente y quieres activar un servicio? Hazlo en el chat — el botón de la Gota, abajo a la derecha — o llámanos a tu línea local: <b data-phone>(623) 777-8676</b>.</p>
-  </div>
-</section>
+<!-- PLANES DE CUIDADO -->
+<section class="plans" id="planes"><div class="wrap"><span class="kicker">Planes de cuidado · Sal, filtros y revisión</span><h2>Tu sistema, cuidado todo el año</h2><p class="lead">Ya tienes sistema — nuestro o de otra marca. Nosotros llevamos la cuenta: la sal llega, los filtros se cambian en su fecha y alguien de confianza revisa tu equipo. Mes a mes, sin contrato: si un mes no te conviene, cancelas.</p><div class="plan-grid"><article class="plan rv"><div class="tag">Esencial</div><h3>Esencial</h3><p class="who">Para que nunca te quedes sin sal ni con filtros vencidos.</p><div class="price">$29<small>/mes </small></div><p class="per">mes a mes, sin contrato</p><ul><li>Sal a domicilio cada 3 meses — 12 bolsas al año</li><li>Filtros del RO una vez al año, enviados a tu casa</li><li>Recordatorio antes de cada entrega</li><li>Sin visita técnica incluida</li></ul><a class="plan-cta" href="https://buy.stripe.com/5kQdRaevG4VwbGr8zt5Vu0k" target="_blank" rel="noopener">Activar Esencial →</a></article><article class="plan featured rv"><span class="badge">El más elegido</span><div class="tag">Total</div><h3>Total</h3><p class="who">El cuidado completo, con visita y ojos expertos en tu casa.</p><div class="price">$49<small>/mes </small></div><p class="per">mes a mes, sin contrato</p><ul><li>Todo lo del plan Esencial</li><li>Visita anual de servicio en tu casa</li><li>Membrana del RO incluida en su ciclo</li><li>Revisión de dureza, niveles y fugas con reporte</li></ul><a class="plan-cta" href="https://buy.stripe.com/cNiaEY87icnY7qb9Dx5Vu0l" target="_blank" rel="noopener">Activar Total →</a></article><article class="plan rv"><div class="tag">Total + Garantía</div><h3>Total + Garantía</h3><p class="who">Tranquilidad total: si algo falla, respondemos nosotros.</p><div class="price">$59<small>/mes </small></div><p class="per">mes a mes, sin contrato</p><ul><li>Todo lo del plan Total</li><li>Partes y mano de obra según términos</li><li>Prioridad para agendar tu visita</li><li>Un solo número al que llamar: el nuestro</li></ul><a class="plan-cta" href="https://buy.stripe.com/00w28safq3RsaCnbLF5Vu0m" target="_blank" rel="noopener">Activar Total + Garantía →</a></article></div><p class="fine"><b>Letra clara:</b> bolsa de sal extra $12. La visita incluida se agenda después de tus primeros 3 pagos — si tu sistema lo instalamos nosotros y aplica tu garantía, vamos de inmediato. ¿No sabes qué plan te conviene? Llama a Valeria al <a href="tel:+16237778676">(623) 777-8676</a> y te lo explica en español, sin presión.</p></div></section>
 
 <!-- FAQ -->
 <section style="padding-top:0">
@@ -681,7 +683,7 @@
     </details>
     <details>
       <summary>¿Puedo suscribirme a la sal, los filtros y el mantenimiento?</summary>
-      <p>Sí: sal por suscripción que te llega programada según el consumo de tu sistema, filtros del RO cambiados en su fecha y una revisión anual de tu sistema. Cada servicio se cotiza por escrito según tu sistema y tu consumo, antes de activarlo. Actívalos en el chat o por teléfono — mira la sección de <a href="#servicios">Servicios y suscripciones</a>.</p>
+      <p>Sí: sal por suscripción que te llega programada según el consumo de tu sistema, filtros del RO cambiados en su fecha y una revisión anual de tu sistema. Planes publicados: Esencial $29/mes, Total $49/mes y Total + Garantía $59/mes, mes a mes sin contrato. Actívalos en línea, en el chat o por teléfono — mira la sección de <a href="#planes">Planes de cuidado</a>.</p>
     </details>
   </div>
 </section>

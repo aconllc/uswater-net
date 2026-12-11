@@ -184,6 +184,44 @@
   .ocard p{color:var(--muted);font-size:.97rem}
   .proofnote{font-size:.88rem;color:var(--muted);margin-top:16px}
   @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- Planes de cuidado (suscripción) ---------- */
+.plans{background:linear-gradient(165deg,var(--abyss) 0%,var(--deep) 55%,#0a5d8f 130%);color:#fff;position:relative;overflow:hidden}
+.plans::before{content:"";position:absolute;inset:auto -10% -55% 45%;height:420px;background:radial-gradient(closest-side,rgba(53,196,232,.35),transparent);pointer-events:none}
+.plans h2{color:#fff;font-size:clamp(2rem,4.6vw,3rem)}
+.plans .lead{color:#d8f1fc}
+.plans .kicker{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.35);color:#bdeaff}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px;align-items:stretch;position:relative}
+@media(max-width:900px){.plan-grid{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}}
+.plan{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;backdrop-filter:blur(6px)}
+.plan.featured{background:#fff;color:var(--ink);border:2px solid var(--gold);box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:translateY(-10px)}
+@media(max-width:900px){.plan.featured{transform:none}}
+.plan .tag{font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)}
+.plan.featured .tag{color:var(--brand)}
+.plan h3{color:#fff;font-size:1.35rem;margin:8px 0 4px}
+.plan.featured h3{color:var(--abyss)}
+.plan .who{color:#bdeaff;font-size:.95rem;min-height:44px}
+.plan.featured .who{color:var(--muted)}
+.plan .price{font-size:3.1rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin:16px 0 2px;color:#fff}
+.plan.featured .price{color:var(--abyss)}
+.plan .price small{font-size:1rem;font-weight:700;letter-spacing:0;color:#bdeaff}
+.plan.featured .price small{color:var(--muted)}
+.plan .per{font-size:.86rem;color:#9fd8ef;margin-bottom:18px}
+.plan.featured .per{color:var(--muted)}
+.plan ul{list-style:none;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.18);display:grid;gap:11px;margin-bottom:26px}
+.plan.featured ul{border-top-color:var(--line)}
+.plan li{padding-left:28px;position:relative;color:#e6f5fd;font-size:.98rem}
+.plan.featured li{color:var(--ink)}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.plan.featured li::before{color:var(--brand)}
+.plan .plan-cta{margin-top:auto;display:block;text-align:center;text-decoration:none;font-weight:800;font-size:1.05rem;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;transition:transform .2s,background .2s}
+.plan .plan-cta:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.plan.featured .plan-cta{background:linear-gradient(135deg,var(--cta),var(--cta2));border:none;color:#fff;box-shadow:0 12px 26px rgba(255,122,26,.35)}
+.plan .badge{align-self:flex-start;background:var(--gold);color:var(--abyss);font-weight:800;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.plans .fine{margin-top:28px;color:#bdeaff;font-size:.92rem;max-width:860px;position:relative}
+.plans .fine b{color:#fff}
+.plans .fine a{color:var(--gold);font-weight:800}
+@media (prefers-reduced-motion: reduce){.plan .plan-cta{transition:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -363,7 +401,7 @@
    "name": "Can I subscribe to salt, filters and maintenance?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes: salt by subscription, delivered on a schedule matched to your system's usage; RO filters changed right on time; and a yearly checkup for your system. Every service is quoted in writing for your system and your usage before you activate it. Activate them in the chat or by phone — see the Services & subscriptions section."
+    "text": "Yes: salt by subscription, delivered on a schedule matched to your system's usage; RO filters changed right on time; and a yearly checkup for your system. Published plans: Essential $29/mo, Total $49/mo and Total + Warranty $59/mo, month to month with no contract. Activate online, in the chat or by phone — see the Services & subscriptions section."
    }
   }
  ]
@@ -384,7 +422,7 @@
       <button type="button" data-mkt="slc">Salt Lake City</button>
     </nav>
     <a class="menulink" href="#productos">Products</a>
-    <a class="menulink svc" href="#servicios">Services</a>
+    <a class="menulink svc" href="#planes">Care plans</a>
     <a class="callbtn" data-tel href="tel:+16237778676">☎ <span data-phone>(623) 777-8676</span></a>
     <a class="langlink" href="index.html">ES</a>
   </div>
@@ -586,44 +624,8 @@
   </div>
 </section>
 
-<!-- SERVICES & SUBSCRIPTIONS -->
-<style>
-@media(max-width:560px){.menulink.svc{display:none}}
-</style>
-<section id="servicios">
-  <div class="wrap">
-    <span class="kicker">Services &amp; subscriptions · After the install</span>
-    <h2>Your system takes care of itself</h2>
-    <p class="lead">Installing the system is just the start. What keeps it performing — the salt, the filters, the yearly checkup — can also come to you on its own, like the kit did: no sales visits, and nothing for you to keep track of.</p>
-    <div class="grid3">
-      <article class="pain rv">
-        <div class="n">Subscription · Salt</div>
-        <h3>Salt that shows up on its own</h3>
-        <p>Your softener runs on salt — and running out of salt means running out of soft water. With the subscription, salt arrives at your home on a schedule matched to your system's usage: no hauling bags home from the store, no remembering to check the tank.</p>
-        <p class="fix">We keep the schedule: you just open the door.</p>
-        <a class="prod-cta" href="#servicios" data-chat>Activate it in the chat →</a>
-      </article>
-      <article class="pain rv">
-        <div class="n">Subscription · RO filters</div>
-        <h3>Filters changed right on time</h3>
-        <p>An RO performs only as well as its filters do. When a change is due, we let you know first, and the new filter arrives — or gets installed — right on schedule. Your first change was already booked the day you bought your system; the subscription keeps every change after that off your mind.</p>
-        <p class="fix">Drinking water at its best, with no calendars stuck to your fridge.</p>
-        <a class="prod-cta" href="#servicios" data-chat>Activate it in the chat →</a>
-      </article>
-      <article class="pain rv">
-        <div class="n">Service · Once a year</div>
-        <h3>Yearly checkup for your system</h3>
-        <p>One visit a year to check your softener — and your RO, if you have one — levels, settings and the equipment's overall condition. Whatever we find, we explain it in plain words and leave it with you in writing.</p>
-        <p class="fix">The upkeep that extends your system's life, scheduled by us — not by your memory.</p>
-        <a class="prod-cta" href="#servicios" data-chat>Activate it in the chat →</a>
-      </article>
-    </div>
-    <div class="honest rv">
-      <b>The plain print on services:</b> every service is quoted in writing for your system and your usage before you activate it — that's why you won't see a single one-size price here. And no surprises: we check in before every delivery or visit, and you confirm. If we installed your RO, its first filter change was already booked the day you bought it; the subscription keeps every change after that on schedule.
-    </div>
-    <p class="proofnote">Already a customer and want to activate a service? Do it in the chat — the Drop button, bottom right — or call your local line: <b data-phone>(623) 777-8676</b>.</p>
-  </div>
-</section>
+<!-- PLANES DE CUIDADO -->
+<section class="plans" id="planes"><div class="wrap"><span class="kicker">Care plans · Salt, filters & checkup</span><h2>Your system, cared for all year</h2><p class="lead">You already have a system — ours or another brand's. We keep track for you: salt arrives, filters get changed on time, and someone you trust checks your equipment. Month to month, no contract: if a month doesn't work for you, cancel.</p><div class="plan-grid"><article class="plan rv"><div class="tag">Essential</div><h3>Essential</h3><p class="who">So you never run out of salt or sit on expired filters.</p><div class="price">$29<small>/mo </small></div><p class="per">month to month, no contract</p><ul><li>Salt delivered every 3 months — 12 bags a year</li><li>RO filters once a year, shipped to your home</li><li>A reminder before every delivery</li><li>No technician visit included</li></ul><a class="plan-cta" href="https://buy.stripe.com/5kQdRaevG4VwbGr8zt5Vu0k" target="_blank" rel="noopener">Activate Essential →</a></article><article class="plan featured rv"><span class="badge">Most chosen</span><div class="tag">Total</div><h3>Total</h3><p class="who">Complete care, with a visit and expert eyes in your home.</p><div class="price">$49<small>/mo </small></div><p class="per">month to month, no contract</p><ul><li>Everything in the Essential plan</li><li>Yearly service visit at your home</li><li>RO membrane included in its cycle</li><li>Hardness, levels and leak check with a report</li></ul><a class="plan-cta" href="https://buy.stripe.com/cNiaEY87icnY7qb9Dx5Vu0l" target="_blank" rel="noopener">Activate Total →</a></article><article class="plan rv"><div class="tag">Total + Warranty</div><h3>Total + Warranty</h3><p class="who">Total peace of mind: if something fails, we answer.</p><div class="price">$59<small>/mo </small></div><p class="per">month to month, no contract</p><ul><li>Everything in the Total plan</li><li>Parts and labor per terms</li><li>Priority scheduling for your visit</li><li>One number to call: ours</li></ul><a class="plan-cta" href="https://buy.stripe.com/00w28safq3RsaCnbLF5Vu0m" target="_blank" rel="noopener">Activate Total + Warranty →</a></article></div><p class="fine"><b>Plain print:</b> extra salt bag $12. The included visit is scheduled after your first 3 payments — if we installed your system and your warranty applies, we come right away. Not sure which plan fits? Call Valeria at <a href="tel:+16237778676">(623) 777-8676</a> and she'll walk you through it, no pressure.</p></div></section>
 
 <!-- FAQ -->
 <section style="padding-top:0">
@@ -660,7 +662,7 @@
     </details>
     <details>
       <summary>Can I subscribe to salt, filters and maintenance?</summary>
-      <p>Yes: salt by subscription, delivered on a schedule matched to your system's usage; RO filters changed right on time; and a yearly checkup for your system. Every service is quoted in writing for your system and your usage before you activate it. Activate them in the chat or by phone — see the <a href="#servicios">Services &amp; subscriptions</a> section.</p>
+      <p>Yes: salt by subscription, delivered on a schedule matched to your system's usage; RO filters changed right on time; and a yearly checkup for your system. Published plans: Essential $29/mo, Total $49/mo and Total + Warranty $59/mo, month to month with no contract. Activate online, in the chat or by phone — see the <a href="#planes">Care plans</a> section.</p>
     </details>
   </div>
 </section>
