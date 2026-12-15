@@ -407,6 +407,17 @@
  ]
 }
 </script>
+<!-- Meta Pixel (dataset 675601006508187, cuenta Carlos C Realtor (Acon)) — TEMPORAL: el negocio no ha aceptado los Términos del Pixel, por eso no se pudo crear un Pixel propio "US Water"; este es el mismo Pixel que ya mide las landings Phoenix (commit 9f596cf). Al aceptar los Términos en Events Manager, crear el Pixel "US Water" y sustituir este ID aquí y en costo-suavizador-phoenix.html y dureza-phoenix.html. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
++n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
++n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
++t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
++document,'script','https://connect.facebook.net/en_US/fbevents.js');
++fbq('init', '675601006508187');
++fbq('track', 'PageView');
++</script>
++<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=675601006508187&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -851,7 +862,7 @@
     new FormData(form).forEach(function(v, k){ if (k !== "empresa_web") payload[k] = v; });
     ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(u){ if (params.get(u)) payload[u] = params.get(u); });
     fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ if (!r.ok || !d.ok) throw new Error("send failed"); form.style.display = "none"; var g = document.getElementById("gracias"); g.style.display = "block"; g.scrollIntoView({ behavior: "smooth" }); }); })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ if (!r.ok || !d.ok) throw new Error("send failed"); if (window.fbq) fbq('track', 'Lead'); form.style.display = "none"; var g = document.getElementById("gracias"); g.style.display = "block"; g.scrollIntoView({ behavior: "smooth" }); }); })
       .catch(function(){ btn.disabled = false; btn.textContent = "Send my kit →"; alert("Something went wrong sending. Check your connection and try again — your answers are still here. Or call your local line."); });
   });
 })();
