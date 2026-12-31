@@ -2,8 +2,9 @@
 <!--
   BOLETÍN DEL AGUA — US Water (2026-12-04)
   Noticias reales de contaminación, avisos oficiales y estudios sobre el agua,
-  cada una con su fuente citada. Los datos viven en noticias.json (mismo origen);
-  esta página los lee con fetch y los renderiza. Se actualiza semanalmente.
+  cada una con su fuente citada. Las notas se renderizan en este HTML de forma
+  estática desde noticias.json (mismo origen); el fetch de JS solo las
+  vuelve a renderizar como mejora progresiva. Se actualiza semanalmente.
   Suscripción: POST JSON tipo "boletin-agua" al mismo LEAD_ENDPOINT de index.html.
 -->
 <html lang="es">
@@ -115,6 +116,9 @@
   footer{background:var(--abyss);color:#cfeefb;padding:36px 0;margin-top:8px}
   footer a{color:#fff}
 </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ItemList", "name": "Boletín del Agua — US Water", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fuerte Huachuca, Arizona: tres compuestos PFAS por encima de los límites de la EPA", "url": "https://www.checkclearwater.com/report/AZ0402078"}, {"@type": "ListItem", "position": 2, "name": "Melody Lane, Arizona: vuelve el agua, pero sigue el aviso de hervirla", "url": "https://www.facebook.com/CactusState/posts/pfbid0ZdXHfsk5oZTVot4GNJiMRcikBbUdgk2vheetTWt2LkNCJBQYmob9Ku9jVrz2qKiGl"}, {"@type": "ListItem", "position": 3, "name": "Prescott enfrenta una limpieza de PFAS de más de $70 millones; llegó el primer pago del acuerdo con 3M", "url": "https://www.azcentral.com/story/opinion/op-ed/2026/12/26/arizona-pfas-cleanup-forever-chemicals-opinion/93362517007/"}, {"@type": "ListItem", "position": 4, "name": "Avondale, Arizona: PFOA y PFOS por encima de los límites de la EPA", "url": "https://www.checkclearwater.com/report/AZ0407088"}, {"@type": "ListItem", "position": 5, "name": "Bullhead City, Arizona: PFOA y PFOS por encima de los límites de la EPA", "url": "https://www.checkclearwater.com/report/AZ0408032"}, {"@type": "ListItem", "position": 6, "name": "Tempe, Arizona: PFOS casi seis veces el límite de la EPA", "url": "https://checkyourwater.org/api/report/AZ0407100"}, {"@type": "ListItem", "position": 7, "name": "Gilbert, Arizona: PFOS casi el doble del límite de la EPA", "url": "https://checkyourwater.org/api/report/AZ0407092"}, {"@type": "ListItem", "position": 8, "name": "Miami Claypool, Arizona: PFHxS apenas por encima del límite de la EPA", "url": "https://checkyourwater.org/api/report/AZ0404002"}, {"@type": "ListItem", "position": 9, "name": "North Mohave Valley, Arizona: violación activa de salud y PFOS por encima del límite", "url": "https://www.checkclearwater.com/report/AZ0408068"}, {"@type": "ListItem", "position": 10, "name": "Sedona, Arizona: PFOA y PFOS por encima de los límites de la EPA", "url": "https://www.checkclearwater.com/report/AZ0403003"}, {"@type": "ListItem", "position": 11, "name": "Prescott, Arizona: PFOA en 11,4 ppt y PFOS también por encima del límite", "url": "https://www.checkclearwater.com/az/prescott"}, {"@type": "ListItem", "position": 12, "name": "Bathurst, Nuevo Brunswick: aviso de hervir el agua al este del río Nepisiguit", "url": "https://www.bathurst.ca/en/city-news/774/boil-water-advisory-everything-east-of-the-nepisiguit-river"}, {"@type": "ListItem", "position": 13, "name": "Dayton, Ohio: PFAS por encima del límite federal en el agua de la ciudad y de la base aérea", "url": "https://despoiler.news/pfas-in-daytons-drinking-water"}, {"@type": "ListItem", "position": 14, "name": "OSU Research Forests, Oregón: aviso de hervir el agua tras confirmarse E. coli", "url": "https://yourwater.oregon.gov/advisorydetails.php?ISN=28242"}, {"@type": "ListItem", "position": 15, "name": "La dureza del agua se asocia con la presión arterial y el peso, según estudio con 600 adultos", "url": "https://link.springer.com/article/10.1186/s12889-026-30825-8"}, {"@type": "ListItem", "position": 16, "name": "Harrison, Nueva Jersey: E. coli en el agua y aviso de hervirla para todo el pueblo", "url": "https://www.yourharrison.com/blog/e-coli-found-in-harrison-s-drinking-water-boil-water-advisory-issued"}, {"@type": "ListItem", "position": 17, "name": "Illinois notifica PFOS por encima del límite en cuatro sistemas de agua del condado de Winnebago", "url": "https://pfascentral.org/news/north-park-public-water-district-and-three-satellite-systems-notified-of-right-to-know-requirements"}, {"@type": "ListItem", "position": 18, "name": "Revisión: PFAS en el 34,9% de los sistemas públicos de agua de EE. UU.", "url": "https://scienmag.com/review-finds-pfas-in-34-9-of-monitored-u-s-public-water-systems/"}, {"@type": "ListItem", "position": 19, "name": "Sylvan Grove, Kansas: aviso de hervir el agua por rotura de tubería", "url": "https://www.kdhe.ks.gov/m/newsflash/Home/Detail/2309"}, {"@type": "ListItem", "position": 20, "name": "PFAS por encima del límite en los pozos de 112 estaciones de bomberos de Carolina del Norte", "url": "https://www.northcarolinahealthnews.org/2026/12/04/pfas-nc-fire-stations/"}, {"@type": "ListItem", "position": 21, "name": "Estudio: el 90% de los hogares del condado de Chester tiene agua dura o muy dura", "url": "https://www.callmattioni.com/research/chester-county-residential-water-hardness-report/"}, {"@type": "ListItem", "position": 22, "name": "Arkansas City, Kansas: aviso de hervir el agua por rotura de tubería", "url": "http://www.coronavirus.kdheks.gov/m/newsflash/Home/Detail/2306"}, {"@type": "ListItem", "position": 23, "name": "Excelsior Springs, Missouri: aviso de hervir el agua tras apagón en la planta", "url": "https://cityofesmo.com/index.php/boil-advisory-notice-2/"}, {"@type": "ListItem", "position": 24, "name": "197 millones de personas beben agua con PFAS, según datos finales de la EPA", "url": "https://www.ewg.org/interactive-maps/pfas_contamination/"}, {"@type": "ListItem", "position": 25, "name": "Membrana de paladio destruye los PFAS en vez de solo filtrarlos", "url": "https://pubmed.ncbi.nlm.nih.gov/42896056/"}, {"@type": "ListItem", "position": 26, "name": "Maricopa, AZ: se levanta el aviso de hervir el agua", "url": "https://www.youtube.com/watch?v=K-LUS6CBpqE"}, {"@type": "ListItem", "position": 27, "name": "Maricopa, AZ: aviso de hervir el agua por posible E. coli", "url": "https://fox10phoenix.com"}, {"@type": "ListItem", "position": 28, "name": "La EPA da el primer paso para regular los microplásticos en el agua potable", "url": "https://inlandnewstoday.com/story.php?s=80161"}, {"@type": "ListItem", "position": 29, "name": "Primera tecnología de nanoburbujas que captura y destruye los PFAS", "url": "http://business.theantlersamerican.com/theantlersamerican/article/gnwcq-2026-9-28-streamgo-names-water-industry-veteran-steve-watzeck-ceo-launches-worlds-first-nanobubble-capture-concentration-and-destroy-system-for-long-and-short-chain-pfas"}, {"@type": "ListItem", "position": 30, "name": "Pewaukee, Wisconsin avisa a toda la ciudad: suben los PFAS en su agua", "url": "https://heartlandpost.com/pewaukee-residents-notified-of-increase-in-forever-chemicals-pfas-in-city-drinking-water/"}, {"@type": "ListItem", "position": 31, "name": "Estudio: el agua de Tampa Bay corre de 9 a 18 granos de dureza", "url": "https://telecomindustry.einnews.com/pr_news/945266277/clearquest-index-finds-tampa-bay-water-runs-9-to-18-grains-per-gallon"}, {"@type": "ListItem", "position": 32, "name": "La EPA retira la guía que frenaba los PFAS antes de llegar al agua potable", "url": "https://www.publicradioeast.org/2026-09-22/epa-withdraws-environmental-guidelines-designed-to-stop-pfas-from-entering-drinking-water"}]}
+</script>
 </head>
 <body id="top">
 
@@ -141,11 +145,49 @@
   <div class="wrap">
     <div class="feat" id="feat">
       <div id="feat-body">
-        <p class="fecha">Cargando las noticias…</p>
+        <div class="fade">
+          <div class="meta"><span class="tag">PFAS</span><span class="fecha">27 de diciembre de 2026</span></div>
+          <h3>Fuerte Huachuca, Arizona: tres compuestos PFAS por encima de los límites de la EPA</h3>
+          <p>El sistema de agua del Fuerte Huachuca del Ejército de EE. UU. sacó calificación C en el reporte 2026 de ClearWater, con tres compuestos PFAS por encima de los límites de la EPA en las pruebas UCMR 5. El PFHxS marcó lo más alto, 14,7 partes por billón, contra un límite de 10 ppt; el PFOA midió 7 ppt y el PFOS 6,5 ppt, ambos por encima del límite de 4 ppt. El sistema sirve a unas 15.600 personas en el condado de Cochise.</p>
+          <p class="fuente">Fuente: <a href="https://www.checkclearwater.com/report/AZ0402078" target="_blank" rel="noopener">CheckClearWater</a></p>
+        </div>
       </div>
-      <div class="feat-nav" id="feat-nav" style="display:none">
+      <div class="feat-nav" id="feat-nav" style="display:flex">
         <button class="arrow" id="feat-prev" type="button" aria-label="Noticia anterior">‹</button>
-        <div class="dots" id="feat-dots" role="tablist" aria-label="Elegir noticia destacada"></div>
+        <div class="dots" id="feat-dots" role="tablist" aria-label="Elegir noticia destacada">
+          <button class="dot on" type="button" aria-label="Historia 1"></button>
+          <button class="dot" type="button" aria-label="Historia 2"></button>
+          <button class="dot" type="button" aria-label="Historia 3"></button>
+          <button class="dot" type="button" aria-label="Historia 4"></button>
+          <button class="dot" type="button" aria-label="Historia 5"></button>
+          <button class="dot" type="button" aria-label="Historia 6"></button>
+          <button class="dot" type="button" aria-label="Historia 7"></button>
+          <button class="dot" type="button" aria-label="Historia 8"></button>
+          <button class="dot" type="button" aria-label="Historia 9"></button>
+          <button class="dot" type="button" aria-label="Historia 10"></button>
+          <button class="dot" type="button" aria-label="Historia 11"></button>
+          <button class="dot" type="button" aria-label="Historia 12"></button>
+          <button class="dot" type="button" aria-label="Historia 13"></button>
+          <button class="dot" type="button" aria-label="Historia 14"></button>
+          <button class="dot" type="button" aria-label="Historia 15"></button>
+          <button class="dot" type="button" aria-label="Historia 16"></button>
+          <button class="dot" type="button" aria-label="Historia 17"></button>
+          <button class="dot" type="button" aria-label="Historia 18"></button>
+          <button class="dot" type="button" aria-label="Historia 19"></button>
+          <button class="dot" type="button" aria-label="Historia 20"></button>
+          <button class="dot" type="button" aria-label="Historia 21"></button>
+          <button class="dot" type="button" aria-label="Historia 22"></button>
+          <button class="dot" type="button" aria-label="Historia 23"></button>
+          <button class="dot" type="button" aria-label="Historia 24"></button>
+          <button class="dot" type="button" aria-label="Historia 25"></button>
+          <button class="dot" type="button" aria-label="Historia 26"></button>
+          <button class="dot" type="button" aria-label="Historia 27"></button>
+          <button class="dot" type="button" aria-label="Historia 28"></button>
+          <button class="dot" type="button" aria-label="Historia 29"></button>
+          <button class="dot" type="button" aria-label="Historia 30"></button>
+          <button class="dot" type="button" aria-label="Historia 31"></button>
+          <button class="dot" type="button" aria-label="Historia 32"></button>
+        </div>
         <button class="arrow" id="feat-next" type="button" aria-label="Noticia siguiente">›</button>
       </div>
     </div>
@@ -156,7 +198,200 @@
   <div class="wrap">
     <h2>Todas las noticias</h2>
     <p class="lead">Cada aviso y cada estudio, en orden de fecha, con el enlace a su fuente original.</p>
-    <div class="grid" id="news-grid"></div>
+    <div class="grid" id="news-grid">
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">27 de diciembre de 2026</span></div>
+        <h3>Fuerte Huachuca, Arizona: tres compuestos PFAS por encima de los límites de la EPA</h3>
+        <p>El sistema de agua del Fuerte Huachuca del Ejército de EE. UU. sacó calificación C en el reporte 2026 de ClearWater, con tres compuestos PFAS por encima de los límites de la EPA en las pruebas UCMR 5. El PFHxS marcó lo más alto, 14,7 partes por billón, contra un límite de 10 ppt; el PFOA midió 7 ppt y el PFOS 6,5 ppt, ambos por encima del límite de 4 ppt. El sistema sirve a unas 15.600 personas en el condado de Cochise.</p>
+        <p class="fuente">Fuente: <a href="https://www.checkclearwater.com/report/AZ0402078" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Alerta local</span><span class="fecha">26 de diciembre de 2026</span></div>
+        <h3>Melody Lane, Arizona: vuelve el agua, pero sigue el aviso de hervirla</h3>
+        <p>Cibola Water restableció el servicio de agua para todos los clientes de Melody Lane, código postal 85328, el 26 de diciembre de 2026, pero el aviso precautorio de hervir el agua sigue vigente. Los vecinos deben seguir hirviendo el agua antes de beberla o cocinar hasta que la empresa levante el aviso. El comunicado da el teléfono de apoyo (800) 670-4869.</p>
+        <p class="fuente">Fuente: <a href="https://www.facebook.com/CactusState/posts/pfbid0ZdXHfsk5oZTVot4GNJiMRcikBbUdgk2vheetTWt2LkNCJBQYmob9Ku9jVrz2qKiGl" target="_blank" rel="noopener">Cibola Water</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">26 de diciembre de 2026</span></div>
+        <h3>Prescott enfrenta una limpieza de PFAS de más de $70 millones; llegó el primer pago del acuerdo con 3M</h3>
+        <p>Prescott calculó en octubre que necesitará más de 70 millones de dólares para proteger sus pozos principales de una pluma de PFAS que se extiende, recuperar un pozo fuera de servicio y construir la infraestructura de apoyo. En 2025 la ciudad recibió el primer pago de casi 549.000 dólares de un acuerdo de 3 millones con 3M, fabricante histórico de PFAS. La pieza sostiene que el costo de la limpieza debe caer sobre quienes contaminan, no sobre los usuarios.</p>
+        <p class="fuente">Fuente: <a href="https://www.azcentral.com/story/opinion/op-ed/2026/12/26/arizona-pfas-cleanup-forever-chemicals-opinion/93362517007/" target="_blank" rel="noopener">AZCentral</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">25 de diciembre de 2026</span></div>
+        <h3>Avondale, Arizona: PFOA y PFOS por encima de los límites de la EPA</h3>
+        <p>El agua de Avondale sacó calificación C en el reporte 2026 de ClearWater, con PFOA y PFOS por encima de los límites de la EPA en las pruebas UCMR 5. El PFOA midió 0,0135 microgramos por litro (13,5 ppt) y el PFOS 0,0117 µg/L (11,7 ppt), ambos muy por encima del límite de 4 ppt. El sistema sirve a unas 96.000 personas en el condado de Maricopa.</p>
+        <p class="fuente">Fuente: <a href="https://www.checkclearwater.com/report/AZ0407088" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">25 de diciembre de 2026</span></div>
+        <h3>Bullhead City, Arizona: PFOA y PFOS por encima de los límites de la EPA</h3>
+        <p>El agua de Bullhead City Mohave sacó calificación C en el reporte 2026 de ClearWater, con PFOA y PFOS por encima de los límites de la EPA en las pruebas UCMR 5. El PFOS midió 0,0073 microgramos por litro (7,3 ppt) y el PFOA 0,0053 µg/L (5,3 ppt), ambos por encima del límite de 4 ppt. El sistema sirve a unas 36.300 personas.</p>
+        <p class="fuente">Fuente: <a href="https://www.checkclearwater.com/report/AZ0408032" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">24 de diciembre de 2026</span></div>
+        <h3>Tempe, Arizona: PFOS casi seis veces el límite de la EPA</h3>
+        <p>El agua de Tempe sacó F en la boleta del 24 de diciembre de CheckYourWater.org, con PFOS en 23,7 partes por billón —casi seis veces el límite de la EPA de 4,0 ppt—. El PFOA (15,7 ppt) y el PFHxS (23,3 ppt) también superan sus límites federales. El sistema sirve a 165.000 residentes.</p>
+        <p class="fuente">Fuente: <a href="https://checkyourwater.org/api/report/AZ0407100" target="_blank" rel="noopener">CheckYourWater.org</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">23 de diciembre de 2026</span></div>
+        <h3>Gilbert, Arizona: PFOS casi el doble del límite de la EPA</h3>
+        <p>La boleta de agua de Gilbert de CheckYourWater.org marca PFOS en 7,7 partes por billón —casi el doble del límite de la EPA de 4,0 ppt— y PFOA en 6,5 ppt, también por encima del límite. El sistema sirve a 247.600 residentes.</p>
+        <p class="fuente">Fuente: <a href="https://checkyourwater.org/api/report/AZ0407092" target="_blank" rel="noopener">CheckYourWater.org</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">22 de diciembre de 2026</span></div>
+        <h3>Miami Claypool, Arizona: PFHxS apenas por encima del límite de la EPA</h3>
+        <p>El reporte de Arizona Water Co – Miami Claypool de CheckYourWater.org marca PFHxS en 10,6 partes por billón, apenas por encima del límite de la EPA de 10 ppt. El sistema sirve a 8.656 residentes.</p>
+        <p class="fuente">Fuente: <a href="https://checkyourwater.org/api/report/AZ0404002" target="_blank" rel="noopener">CheckYourWater.org</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">22 de diciembre de 2026</span></div>
+        <h3>North Mohave Valley, Arizona: violación activa de salud y PFOS por encima del límite</h3>
+        <p>El agua de North Mohave Valley sacó F en el reporte 2026 de ClearWater: el sistema tiene una violación activa basada en salud, y el PFOS midió 0,0055 microgramos por litro (5,5 ppt), por encima del límite de la EPA de 0,004 µg/L. El sistema sirve a unas 5.190 personas en Bullhead City.</p>
+        <p class="fuente">Fuente: <a href="https://www.checkclearwater.com/report/AZ0408068" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">22 de diciembre de 2026</span></div>
+        <h3>Sedona, Arizona: PFOA y PFOS por encima de los límites de la EPA</h3>
+        <p>Arizona Water Co – Sedona sacó calificación C en el reporte 2026 de ClearWater, con PFOA y PFOS por encima de los límites de la EPA en las pruebas UCMR 5. El PFOA midió 0,01 microgramos por litro (10 ppt) y el PFOS 0,006 µg/L (6 ppt), ambos por encima del límite de 4 ppt. El sistema sirve a unas 12.100 personas.</p>
+        <p class="fuente">Fuente: <a href="https://www.checkclearwater.com/report/AZ0403003" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">21 de diciembre de 2026</span></div>
+        <h3>Prescott, Arizona: PFOA en 11,4 ppt y PFOS también por encima del límite</h3>
+        <p>El sistema de agua de la ciudad de Prescott midió PFOA en 11,4 partes por billón en las pruebas UCMR 5 de la EPA, muy por encima del límite federal de 4 ppt; el PFOS también cruzó el límite, con 8,7 ppt. El sistema de la ciudad sacó calificación C y sirve a unas 42.200 personas.</p>
+        <p class="fuente">Fuente: <a href="https://www.checkclearwater.com/az/prescott" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Alerta local</span><span class="fecha">19 de diciembre de 2026</span></div>
+        <h3>Bathurst, Nuevo Brunswick: aviso de hervir el agua al este del río Nepisiguit</h3>
+        <p>La ciudad de Bathurst emitió un aviso de hervir el agua para todo lo que queda al este del río Nepisiguit, tras una pérdida de presión en la red de distribución. La presión baja puede hacer entrar agua de fuera en las tuberías y con ella bacterias, virus o parásitos. Los vecinos deben hervir el agua un minuto antes de beberla o cocinar; el aviso seguía vigente el 21 de diciembre.</p>
+        <p class="fuente">Fuente: <a href="https://www.bathurst.ca/en/city-news/774/boil-water-advisory-everything-east-of-the-nepisiguit-river" target="_blank" rel="noopener">City of Bathurst</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">17 de diciembre de 2026</span></div>
+        <h3>Dayton, Ohio: PFAS por encima del límite federal en el agua de la ciudad y de la base aérea</h3>
+        <p>Los datos de muestreo de la EPA de Ohio muestran PFAS por encima del límite federal en el agua potable tanto de la Base Aérea Wright-Patterson como de la ciudad de Dayton. El agua tratada de la base marcó PFOS hasta 18,2 partes por billón —más de cuatro veces el límite federal de 4 ppt— y la planta Ottawa de Dayton llegó a 18,37 ppt de PFOS el 30 de julio de 2026, con la lectura más reciente, del 29 de octubre, en 9,8 ppt. Dayton, que sirve a cerca de 400.000 personas, demandó al gobierno federal en febrero de 2026 por la pluma de contaminación.</p>
+        <p class="fuente">Fuente: <a href="https://despoiler.news/pfas-in-daytons-drinking-water" target="_blank" rel="noopener">The Despoiler</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Alerta local</span><span class="fecha">15 de diciembre de 2026</span></div>
+        <h3>OSU Research Forests, Oregón: aviso de hervir el agua tras confirmarse E. coli</h3>
+        <p>Los Servicios de Agua Potable de Oregón publicaron un aviso de hervir el agua para todo el sistema de OSU Research Forests, después de que una muestra rutinaria del 11 de diciembre diera positivo en E. coli y una muestra repetida en la red diera positivo en coliformes totales. El aviso comenzó el 15 de diciembre y seguía abierto en la última revisión.</p>
+        <p class="fuente">Fuente: <a href="https://yourwater.oregon.gov/advisorydetails.php?ISN=28242" target="_blank" rel="noopener">Oregon Drinking Water Services</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Estudio</span><span class="fecha">14 de diciembre de 2026</span></div>
+        <h3>La dureza del agua se asocia con la presión arterial y el peso, según estudio con 600 adultos</h3>
+        <p>Un estudio publicado en BMC Public Health con 600 adultos de Zarand y Sarbisheh, en Irán, encontró asociaciones significativas entre la dureza alta del agua y el índice de masa corporal, y entre la dureza media-alta y la presión arterial diastólica. La dureza media era de 686 mg/L en Zarand y 287 mg/L en Sarbisheh. Los autores advierten que son asociaciones observacionales y piden estudios de cohorte para confirmarlas.</p>
+        <p class="fuente">Fuente: <a href="https://link.springer.com/article/10.1186/s12889-026-30825-8" target="_blank" rel="noopener">BMC Public Health</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Alerta local</span><span class="fecha">12 de diciembre de 2026</span></div>
+        <h3>Harrison, Nueva Jersey: E. coli en el agua y aviso de hervirla para todo el pueblo</h3>
+        <p>El Departamento de Agua de Harrison emitió una advertencia para todo el pueblo después de que una muestra rutinaria del 10 de diciembre diera positivo en E. coli, confirmada por una segunda muestra el 11 de diciembre. Los vecinos deben hervir el agua un minuto antes de beberla o cocinar. La fuente de la contaminación aún no se ha identificado; el pueblo prevé resolverlo en tres o cuatro días.</p>
+        <p class="fuente">Fuente: <a href="https://www.yourharrison.com/blog/e-coli-found-in-harrison-s-drinking-water-boil-water-advisory-issued" target="_blank" rel="noopener">Your Harrison</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">11 de diciembre de 2026</span></div>
+        <h3>Illinois notifica PFOS por encima del límite en cuatro sistemas de agua del condado de Winnebago</h3>
+        <p>La Agencia de Protección Ambiental de Illinois notificó a North Park Public Water District y a tres sistemas que compran su agua que una muestra detectó PFOS en 6,9 partes por billón, por encima del estándar estatal de 4 ppt para aguas subterráneas. En la primavera de 2025 estos sistemas ya habían sido notificados de una detección de PFHxS.</p>
+        <p class="fuente">Fuente: <a href="https://pfascentral.org/news/north-park-public-water-district-and-three-satellite-systems-notified-of-right-to-know-requirements" target="_blank" rel="noopener">Illinois EPA</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">10 de diciembre de 2026</span></div>
+        <h3>Revisión: PFAS en el 34,9% de los sistemas públicos de agua de EE. UU.</h3>
+        <p>Una revisión de diciembre de 2026 en Current Environmental Health Reports, con los datos completos de la ronda UCMR 5 de la EPA, encontró PFAS en el 34,9% de los 10.312 sistemas monitoreados —3.595 sistemas que sirven a unos 152,1 millones de personas— y el 16,7% (1.718 sistemas, unos 80,1 millones de personas) superó en promedio un límite federal máximo. La ósmosis inversa y la nanofiltración rechazan más del 98% de estos compuestos.</p>
+        <p class="fuente">Fuente: <a href="https://scienmag.com/review-finds-pfas-in-34-9-of-monitored-u-s-public-water-systems/" target="_blank" rel="noopener">Current Environmental Health Reports</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Alerta local</span><span class="fecha">9 de diciembre de 2026</span></div>
+        <h3>Sylvan Grove, Kansas: aviso de hervir el agua por rotura de tubería</h3>
+        <p>El Departamento de Salud de Kansas emitió un aviso de hervir el agua para el sistema público de Sylvan Grove, en el condado de Lincoln, tras una rotura de tubería que hizo perder presión en la red. Los clientes deben hervir el agua un minuto antes de beberla o cocinar, hasta que pruebas de laboratorio certificadas confirmen que el agua es segura.</p>
+        <p class="fuente">Fuente: <a href="https://www.kdhe.ks.gov/m/newsflash/Home/Detail/2309" target="_blank" rel="noopener">KDHE (Kansas Dept. of Health and Environment)</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">4 de diciembre de 2026</span></div>
+        <h3>PFAS por encima del límite en los pozos de 112 estaciones de bomberos de Carolina del Norte</h3>
+        <p>Investigadores de Duke, NC State y UNC Charlotte analizaron los pozos de 374 estaciones de bomberos de Carolina del Norte y encontraron que en 112 al menos un PFAS superaba un límite de la EPA. En la estación Wake New Hope, la suma de 69 compuestos llegó a 19.989 partes por billón, y el PFOS medía unas 1.000 veces el límite federal de 4 ppt. El estado ofrece análisis gratuitos de pozos privados cercanos y sistemas de ósmosis inversa sin costo.</p>
+        <p class="fuente">Fuente: <a href="https://www.northcarolinahealthnews.org/2026/12/04/pfas-nc-fire-stations/" target="_blank" rel="noopener">NC Health News</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Estudio</span><span class="fecha">4 de diciembre de 2026</span></div>
+        <h3>Estudio: el 90% de los hogares del condado de Chester tiene agua dura o muy dura</h3>
+        <p>Mattioni Plumbing midió la dureza del agua de la llave en 101 hogares del condado de Chester, Pensilvania, en octubre de 2026: el 90% tenía agua dura o muy dura y el 57% muy dura, con una mediana de 11 granos por galón (188 mg/L). Ningún hogar midió agua blanda. Las mediciones fueron pruebas de campo, no análisis de laboratorio.</p>
+        <p class="fuente">Fuente: <a href="https://www.callmattioni.com/research/chester-county-residential-water-hardness-report/" target="_blank" rel="noopener">Mattioni Plumbing, Heating &amp; Cooling</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Alerta local</span><span class="fecha">2 de diciembre de 2026</span></div>
+        <h3>Arkansas City, Kansas: aviso de hervir el agua por rotura de tubería</h3>
+        <p>El Departamento de Salud de Kansas emitió un aviso de hervir el agua para parte de Arkansas City, en el condado de Cowley, tras una rotura de tubería que hizo perder presión en la red. Los clientes afectados —de la avenida 5 a Peirce y las calles con letra de la A a la M— deben hervir el agua un minuto antes de beberla o cocinar. La presión baja puede hacer perder el cloro residual y abrir la puerta a contaminación bacteriana.</p>
+        <p class="fuente">Fuente: <a href="http://www.coronavirus.kdheks.gov/m/newsflash/Home/Detail/2306" target="_blank" rel="noopener">KDHE (Kansas Dept. of Health and Environment)</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Alerta local</span><span class="fecha">29 de noviembre de 2026</span></div>
+        <h3>Excelsior Springs, Missouri: aviso de hervir el agua tras apagón en la planta</h3>
+        <p>Un apagón a las 3:48 a.m. del domingo dejó sin bombeo la planta de tratamiento de Excelsior Springs y puso bajo aviso de hervir el agua a los vecinos de las cuadras 1100 y 1200 de St. Louis Avenue y Excelsior Manor Trailer Park. Las pruebas salieron limpias y el aviso se levantó el lunes 1 de diciembre. Otro recordatorio de que el agua de la llave puede cambiar de un día para otro.</p>
+        <p class="fuente">Fuente: <a href="https://cityofesmo.com/index.php/boil-advisory-notice-2/" target="_blank" rel="noopener">City of Excelsior Springs</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">5 de noviembre de 2026</span></div>
+        <h3>197 millones de personas beben agua con PFAS, según datos finales de la EPA</h3>
+        <p>La EPA publicó la ronda final de pruebas nacionales de agua potable y el mapa actualizado del Environmental Working Group suma ya 13,459 sitios con PFAS en los 50 estados: 3,595 sitios nuevos en esta ronda. El agua de comunidades donde viven 197 millones de personas ha dado positivo en PFAS. La EPA estima que casi 8% de los sistemas excedería los límites de PFOA o PFOS, los mismos que propone aplazar a 2031.</p>
+        <p class="fuente">Fuente: <a href="https://www.ewg.org/interactive-maps/pfas_contamination/" target="_blank" rel="noopener">Environmental Working Group</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Tecnología PFAS</span><span class="fecha">19 de octubre de 2026</span></div>
+        <h3>Membrana de paladio destruye los PFAS en vez de solo filtrarlos</h3>
+        <p>Investigadores de Rice, Arizona State y Tongji publicaron en PNAS una membrana catalítica de paladio alimentada con hidrógeno que captura seis PFAS regulados —PFOA, PFOS, PFNA, PFHxS, PFBS y GenX— y rompe sus enlaces de carbono-flúor. En una prueba continua de 58 días eliminó del 93% al 99% de los seis, con 83% de defluoración total. Todavía es escala de laboratorio, pero apunta a destruir los químicos eternos en vez de acumularlos en filtros usados.</p>
+        <p class="fuente">Fuente: <a href="https://pubmed.ncbi.nlm.nih.gov/42896056/" target="_blank" rel="noopener">PNAS</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Alerta local</span><span class="fecha">10 de octubre de 2026</span></div>
+        <h3>Maricopa, AZ: se levanta el aviso de hervir el agua</h3>
+        <p>Las pruebas de seguimiento salieron negativas para E. coli y el aviso precautorio de hervir el agua quedó levantado para los clientes de Santa Cruz Water Company en Maricopa. El susto duró un día — y es exactamente el tipo de evento que hace que una familia revise qué trae su agua.</p>
+        <p class="fuente">Fuente: <a href="https://www.youtube.com/watch?v=K-LUS6CBpqE" target="_blank" rel="noopener">FOX 10 Phoenix</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Alerta local</span><span class="fecha">9 de octubre de 2026</span></div>
+        <h3>Maricopa, AZ: aviso de hervir el agua por posible E. coli</h3>
+        <p>Dos pruebas preliminares detectaron posible E. coli en el agua de la llave de Maricopa, y se pidió a los clientes de Santa Cruz Water Company hervir el agua. Dato importante: un suavizador no desinfecta — por eso importa saber qué trae tu agua antes de elegir equipo.</p>
+        <p class="fuente">Fuente: <a href="https://fox10phoenix.com" target="_blank" rel="noopener">FOX 10 Phoenix</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Regulación</span><span class="fecha">8 de octubre de 2026</span></div>
+        <h3>La EPA da el primer paso para regular los microplásticos en el agua potable</h3>
+        <p>La EPA incluyó los microplásticos en el borrador de su sexta lista de contaminantes candidatos — la primera vez que la agencia considera regularlos en el agua potable. La lista es el paso previo a cualquier límite obligatorio.</p>
+        <p class="fuente">Fuente: <a href="https://inlandnewstoday.com/story.php?s=80161" target="_blank" rel="noopener">Inland News Today</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Tecnología PFAS</span><span class="fecha">28 de septiembre de 2026</span></div>
+        <h3>Primera tecnología de nanoburbujas que captura y destruye los PFAS</h3>
+        <p>StreamGo lanzó el primer sistema integrado que captura, concentra y destruye PFAS de cadena larga y corta con nanoburbujas: en vez de dejar los químicos eternos en medios filtrantes usados, los destruye. Es el lado comercial de la misma preocupación que llega a las cocinas.</p>
+        <p class="fuente">Fuente: <a href="http://business.theantlersamerican.com/theantlersamerican/article/gnwcq-2026-9-28-streamgo-names-water-industry-veteran-steve-watzeck-ceo-launches-worlds-first-nanobubble-capture-concentration-and-destroy-system-for-long-and-short-chain-pfas" target="_blank" rel="noopener">StreamGo (comunicado)</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">27 de septiembre de 2026</span></div>
+        <h3>Pewaukee, Wisconsin avisa a toda la ciudad: suben los PFAS en su agua</h3>
+        <p>La ciudad envió un aviso a cada cliente después de que el Pozo No. 8 marcara PFHxS en 47 partes por billón, casi cinco veces el límite. La recomendación oficial: filtros de carbón certificados u ósmosis inversa para el agua de beber y cocinar. Una encuesta nacional de agosto midió 74% de preocupación extrema por los PFAS en el agua de la llave.</p>
+        <p class="fuente">Fuente: <a href="https://heartlandpost.com/pewaukee-residents-notified-of-increase-in-forever-chemicals-pfas-in-city-drinking-water/" target="_blank" rel="noopener">The Heartland Post</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Estudio</span><span class="fecha">26 de septiembre de 2026</span></div>
+        <h3>Estudio: el agua de Tampa Bay corre de 9 a 18 granos de dureza</h3>
+        <p>ClearQuest convirtió tres años de pruebas reales en cocinas en un índice público de dureza: toda la zona de Tampa Bay salió dura o muy dura, y el agua municipal midió tan dura como la de pozo — en el extremo alto, más dura. Dato útil: la dureza se mide, no se adivina.</p>
+        <p class="fuente">Fuente: <a href="https://telecomindustry.einnews.com/pr_news/945266277/clearquest-index-finds-tampa-bay-water-runs-9-to-18-grains-per-gallon" target="_blank" rel="noopener">EIN News</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Regulación</span><span class="fecha">23 de septiembre de 2026</span></div>
+        <h3>La EPA retira la guía que frenaba los PFAS antes de llegar al agua potable</h3>
+        <p>La EPA retiró la guía federal que empujaba a los estados a usar permisos de la Ley de Agua Limpia contra quienes descargan PFAS. Según datos de la propia EPA citados en el reporte, unos 176 millones de personas en EE. UU. reciben agua con PFAS. Cuando la regulación se afloja, la filtración en casa carga el peso.</p>
+        <p class="fuente">Fuente: <a href="https://www.publicradioeast.org/2026-09-22/epa-withdraws-environmental-guidelines-designed-to-stop-pfas-from-entering-drinking-water" target="_blank" rel="noopener">Public Radio East</a></p>
+      </article>
+    </div>
     <div class="vacio" id="news-empty" style="display:none">Por el momento no pudimos cargar las noticias. Vuelve a intentarlo en unos minutos.</div>
   </div>
 </section>

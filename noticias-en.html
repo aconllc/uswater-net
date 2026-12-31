@@ -2,8 +2,9 @@
 <!--
   THE WATER BULLETIN — US Water (2026-12-04)
   Real contamination news, official notices and water studies, each with its
-  source cited. Data lives in noticias.json (same origin); this page fetches
-  and renders it. Updated weekly.
+  source cited. Notes are rendered statically in this HTML from noticias.json
+  (same origin); the JS fetch only re-renders them as a progressive
+  enhancement. Updated weekly.
   Subscription: POST JSON type "boletin-agua" to the same LEAD_ENDPOINT as en.html.
 -->
 <html lang="en">
@@ -115,6 +116,9 @@
   footer{background:var(--abyss);color:#cfeefb;padding:36px 0;margin-top:8px}
   footer a{color:#fff}
 </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ItemList", "name": "The Water Bulletin — US Water", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fort Huachuca, Arizona: three PFAS compounds over EPA limits", "url": "https://www.checkclearwater.com/report/AZ0402078"}, {"@type": "ListItem", "position": 2, "name": "Melody Lane, Arizona: water back, boil-water advisory still in effect", "url": "https://www.facebook.com/CactusState/posts/pfbid0ZdXHfsk5oZTVot4GNJiMRcikBbUdgk2vheetTWt2LkNCJBQYmob9Ku9jVrz2qKiGl"}, {"@type": "ListItem", "position": 3, "name": "Prescott faces a $70M-plus PFAS cleanup; first 3M settlement check in", "url": "https://www.azcentral.com/story/opinion/op-ed/2026/12/26/arizona-pfas-cleanup-forever-chemicals-opinion/93362517007/"}, {"@type": "ListItem", "position": 4, "name": "Avondale, Arizona: PFOA and PFOS over EPA limits", "url": "https://www.checkclearwater.com/report/AZ0407088"}, {"@type": "ListItem", "position": 5, "name": "Bullhead City, Arizona: PFOA and PFOS over EPA limits", "url": "https://www.checkclearwater.com/report/AZ0408032"}, {"@type": "ListItem", "position": 6, "name": "Tempe, Arizona: PFOS nearly six times the EPA limit", "url": "https://checkyourwater.org/api/report/AZ0407100"}, {"@type": "ListItem", "position": 7, "name": "Gilbert, Arizona: PFOS nearly twice the EPA limit", "url": "https://checkyourwater.org/api/report/AZ0407092"}, {"@type": "ListItem", "position": 8, "name": "Miami Claypool, Arizona: PFHxS just over the EPA limit", "url": "https://checkyourwater.org/api/report/AZ0404002"}, {"@type": "ListItem", "position": 9, "name": "North Mohave Valley, Arizona: active health violation, PFOS over the limit", "url": "https://www.checkclearwater.com/report/AZ0408068"}, {"@type": "ListItem", "position": 10, "name": "Sedona, Arizona: PFOA and PFOS over EPA limits", "url": "https://www.checkclearwater.com/report/AZ0403003"}, {"@type": "ListItem", "position": 11, "name": "Prescott, Arizona: PFOA at 11.4 ppt, PFOS also over the limit", "url": "https://www.checkclearwater.com/az/prescott"}, {"@type": "ListItem", "position": 12, "name": "Bathurst, New Brunswick: boil-water advisory east of the Nepisiguit River", "url": "https://www.bathurst.ca/en/city-news/774/boil-water-advisory-everything-east-of-the-nepisiguit-river"}, {"@type": "ListItem", "position": 13, "name": "Dayton, Ohio: PFAS over the federal limit in city and Air Force base water", "url": "https://despoiler.news/pfas-in-daytons-drinking-water"}, {"@type": "ListItem", "position": 14, "name": "OSU Research Forests, Oregon: boil-water advisory after E. coli confirmation", "url": "https://yourwater.oregon.gov/advisorydetails.php?ISN=28242"}, {"@type": "ListItem", "position": 15, "name": "Water hardness linked to blood pressure and weight in 600-adult study", "url": "https://link.springer.com/article/10.1186/s12889-026-30825-8"}, {"@type": "ListItem", "position": 16, "name": "Harrison, New Jersey: E. coli in the water, townwide boil-water warning", "url": "https://www.yourharrison.com/blog/e-coli-found-in-harrison-s-drinking-water-boil-water-advisory-issued"}, {"@type": "ListItem", "position": 17, "name": "Illinois notifies four Winnebago County water systems of PFOS above the limit", "url": "https://pfascentral.org/news/north-park-public-water-district-and-three-satellite-systems-notified-of-right-to-know-requirements"}, {"@type": "ListItem", "position": 18, "name": "Review: PFAS in 34.9% of monitored U.S. public water systems", "url": "https://scienmag.com/review-finds-pfas-in-34-9-of-monitored-u-s-public-water-systems/"}, {"@type": "ListItem", "position": 19, "name": "Sylvan Grove, Kansas: boil-water advisory after waterline break", "url": "https://www.kdhe.ks.gov/m/newsflash/Home/Detail/2309"}, {"@type": "ListItem", "position": 20, "name": "PFAS above the limit in wells at 112 North Carolina fire stations", "url": "https://www.northcarolinahealthnews.org/2026/12/04/pfas-nc-fire-stations/"}, {"@type": "ListItem", "position": 21, "name": "Study: 90% of Chester County homes have hard or very hard water", "url": "https://www.callmattioni.com/research/chester-county-residential-water-hardness-report/"}, {"@type": "ListItem", "position": 22, "name": "Arkansas City, Kansas: boil-water advisory after waterline break", "url": "http://www.coronavirus.kdheks.gov/m/newsflash/Home/Detail/2306"}, {"@type": "ListItem", "position": 23, "name": "Excelsior Springs, Missouri: boil-water advisory after plant power outage", "url": "https://cityofesmo.com/index.php/boil-advisory-notice-2/"}, {"@type": "ListItem", "position": 24, "name": "197 million people drink water with PFAS, final EPA data show", "url": "https://www.ewg.org/interactive-maps/pfas_contamination/"}, {"@type": "ListItem", "position": 25, "name": "Palladium membrane destroys PFAS instead of just filtering them", "url": "https://pubmed.ncbi.nlm.nih.gov/42896056/"}, {"@type": "ListItem", "position": 26, "name": "Maricopa, AZ: boil-water advisory lifted", "url": "https://www.youtube.com/watch?v=K-LUS6CBpqE"}, {"@type": "ListItem", "position": 27, "name": "Maricopa, AZ: boil-water advisory over possible E. coli", "url": "https://fox10phoenix.com"}, {"@type": "ListItem", "position": 28, "name": "EPA takes first step toward regulating microplastics in drinking water", "url": "https://inlandnewstoday.com/story.php?s=80161"}, {"@type": "ListItem", "position": 29, "name": "World's first nanobubble system captures and destroys PFAS", "url": "http://business.theantlersamerican.com/theantlersamerican/article/gnwcq-2026-9-28-streamgo-names-water-industry-veteran-steve-watzeck-ceo-launches-worlds-first-nanobubble-capture-concentration-and-destroy-system-for-long-and-short-chain-pfas"}, {"@type": "ListItem", "position": 30, "name": "Pewaukee, Wisconsin warns the whole city: PFAS up in its water", "url": "https://heartlandpost.com/pewaukee-residents-notified-of-increase-in-forever-chemicals-pfas-in-city-drinking-water/"}, {"@type": "ListItem", "position": 31, "name": "Study: Tampa Bay water runs 9 to 18 grains of hardness", "url": "https://telecomindustry.einnews.com/pr_news/945266277/clearquest-index-finds-tampa-bay-water-runs-9-to-18-grains-per-gallon"}, {"@type": "ListItem", "position": 32, "name": "EPA pulls the guidelines that kept PFAS out of drinking water", "url": "https://www.publicradioeast.org/2026-09-22/epa-withdraws-environmental-guidelines-designed-to-stop-pfas-from-entering-drinking-water"}]}
+</script>
 </head>
 <body id="top">
 
@@ -141,11 +145,49 @@
   <div class="wrap">
     <div class="feat" id="feat">
       <div id="feat-body">
-        <p class="fecha">Loading the news…</p>
+        <div class="fade">
+          <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 27, 2026</span></div>
+          <h3>Fort Huachuca, Arizona: three PFAS compounds over EPA limits</h3>
+          <p>The U.S. Army&#x27;s Fort Huachuca water system earned a grade C in ClearWater&#x27;s 2026 report, with three PFAS compounds over EPA limits in UCMR 5 testing. PFHxS ran highest at 14.7 parts per trillion, against a limit of 10 ppt; PFOA measured 7 ppt and PFOS 6.5 ppt, both above the 4 ppt limit. The system serves about 15,600 people in Cochise County.</p>
+          <p class="fuente">Source: <a href="https://www.checkclearwater.com/report/AZ0402078" target="_blank" rel="noopener">CheckClearWater</a></p>
+        </div>
       </div>
-      <div class="feat-nav" id="feat-nav" style="display:none">
+      <div class="feat-nav" id="feat-nav" style="display:flex">
         <button class="arrow" id="feat-prev" type="button" aria-label="Previous story">‹</button>
-        <div class="dots" id="feat-dots" role="tablist" aria-label="Choose featured story"></div>
+        <div class="dots" id="feat-dots" role="tablist" aria-label="Choose featured story">
+          <button class="dot on" type="button" aria-label="Story 1"></button>
+          <button class="dot" type="button" aria-label="Story 2"></button>
+          <button class="dot" type="button" aria-label="Story 3"></button>
+          <button class="dot" type="button" aria-label="Story 4"></button>
+          <button class="dot" type="button" aria-label="Story 5"></button>
+          <button class="dot" type="button" aria-label="Story 6"></button>
+          <button class="dot" type="button" aria-label="Story 7"></button>
+          <button class="dot" type="button" aria-label="Story 8"></button>
+          <button class="dot" type="button" aria-label="Story 9"></button>
+          <button class="dot" type="button" aria-label="Story 10"></button>
+          <button class="dot" type="button" aria-label="Story 11"></button>
+          <button class="dot" type="button" aria-label="Story 12"></button>
+          <button class="dot" type="button" aria-label="Story 13"></button>
+          <button class="dot" type="button" aria-label="Story 14"></button>
+          <button class="dot" type="button" aria-label="Story 15"></button>
+          <button class="dot" type="button" aria-label="Story 16"></button>
+          <button class="dot" type="button" aria-label="Story 17"></button>
+          <button class="dot" type="button" aria-label="Story 18"></button>
+          <button class="dot" type="button" aria-label="Story 19"></button>
+          <button class="dot" type="button" aria-label="Story 20"></button>
+          <button class="dot" type="button" aria-label="Story 21"></button>
+          <button class="dot" type="button" aria-label="Story 22"></button>
+          <button class="dot" type="button" aria-label="Story 23"></button>
+          <button class="dot" type="button" aria-label="Story 24"></button>
+          <button class="dot" type="button" aria-label="Story 25"></button>
+          <button class="dot" type="button" aria-label="Story 26"></button>
+          <button class="dot" type="button" aria-label="Story 27"></button>
+          <button class="dot" type="button" aria-label="Story 28"></button>
+          <button class="dot" type="button" aria-label="Story 29"></button>
+          <button class="dot" type="button" aria-label="Story 30"></button>
+          <button class="dot" type="button" aria-label="Story 31"></button>
+          <button class="dot" type="button" aria-label="Story 32"></button>
+        </div>
         <button class="arrow" id="feat-next" type="button" aria-label="Next story">›</button>
       </div>
     </div>
@@ -156,7 +198,200 @@
   <div class="wrap">
     <h2>All the news</h2>
     <p class="lead">Every notice and every study, in date order, with a link to its original source.</p>
-    <div class="grid" id="news-grid"></div>
+    <div class="grid" id="news-grid">
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 27, 2026</span></div>
+        <h3>Fort Huachuca, Arizona: three PFAS compounds over EPA limits</h3>
+        <p>The U.S. Army&#x27;s Fort Huachuca water system earned a grade C in ClearWater&#x27;s 2026 report, with three PFAS compounds over EPA limits in UCMR 5 testing. PFHxS ran highest at 14.7 parts per trillion, against a limit of 10 ppt; PFOA measured 7 ppt and PFOS 6.5 ppt, both above the 4 ppt limit. The system serves about 15,600 people in Cochise County.</p>
+        <p class="fuente">Source: <a href="https://www.checkclearwater.com/report/AZ0402078" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Local alert</span><span class="fecha">December 26, 2026</span></div>
+        <h3>Melody Lane, Arizona: water back, boil-water advisory still in effect</h3>
+        <p>Cibola Water restored water service for all Melody Lane customers in ZIP 85328 on December 26, 2026, but the precautionary boil-water advisory remains in effect. Residents must still boil water before drinking or cooking until the utility lifts the advisory. The notice lists support at (800) 670-4869.</p>
+        <p class="fuente">Source: <a href="https://www.facebook.com/CactusState/posts/pfbid0ZdXHfsk5oZTVot4GNJiMRcikBbUdgk2vheetTWt2LkNCJBQYmob9Ku9jVrz2qKiGl" target="_blank" rel="noopener">Cibola Water</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 26, 2026</span></div>
+        <h3>Prescott faces a $70M-plus PFAS cleanup; first 3M settlement check in</h3>
+        <p>Prescott estimated in October that it will need more than $70 million to protect its main wells from a spreading PFAS plume, restore an offline well and build supporting infrastructure. In 2025 the city received its first installment of nearly $549,000 from a $3 million settlement with 3M, the longtime PFAS manufacturer. The piece argues cleanup costs should fall on polluters, not ratepayers.</p>
+        <p class="fuente">Source: <a href="https://www.azcentral.com/story/opinion/op-ed/2026/12/26/arizona-pfas-cleanup-forever-chemicals-opinion/93362517007/" target="_blank" rel="noopener">AZCentral</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 25, 2026</span></div>
+        <h3>Avondale, Arizona: PFOA and PFOS over EPA limits</h3>
+        <p>Avondale&#x27;s water earned a grade C in ClearWater&#x27;s 2026 report, with PFOA and PFOS over EPA limits in UCMR 5 testing. PFOA measured 0.0135 micrograms per liter (13.5 ppt) and PFOS 0.0117 µg/L (11.7 ppt), both well above the 4 ppt limit. The system serves about 96,000 people in Maricopa County.</p>
+        <p class="fuente">Source: <a href="https://www.checkclearwater.com/report/AZ0407088" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 25, 2026</span></div>
+        <h3>Bullhead City, Arizona: PFOA and PFOS over EPA limits</h3>
+        <p>Bullhead City Mohave&#x27;s water earned a grade C in ClearWater&#x27;s 2026 report, with PFOA and PFOS over EPA limits in UCMR 5 testing. PFOS measured 0.0073 micrograms per liter (7.3 ppt) and PFOA 0.0053 µg/L (5.3 ppt), both above the 4 ppt limit. The system serves about 36,300 people.</p>
+        <p class="fuente">Source: <a href="https://www.checkclearwater.com/report/AZ0408032" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 24, 2026</span></div>
+        <h3>Tempe, Arizona: PFOS nearly six times the EPA limit</h3>
+        <p>Tempe&#x27;s water earned an F in CheckYourWater.org&#x27;s December 24 report card, with PFOS at 23.7 parts per trillion — nearly six times the EPA limit of 4.0 ppt. PFOA (15.7 ppt) and PFHxS (23.3 ppt) also exceed their federal limits. The system serves 165,000 residents.</p>
+        <p class="fuente">Source: <a href="https://checkyourwater.org/api/report/AZ0407100" target="_blank" rel="noopener">CheckYourWater.org</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 23, 2026</span></div>
+        <h3>Gilbert, Arizona: PFOS nearly twice the EPA limit</h3>
+        <p>Gilbert&#x27;s water report card from CheckYourWater.org puts PFOS at 7.7 parts per trillion — nearly twice the EPA limit of 4.0 ppt — and PFOA at 6.5 ppt, also over the limit. The system serves 247,600 residents.</p>
+        <p class="fuente">Source: <a href="https://checkyourwater.org/api/report/AZ0407092" target="_blank" rel="noopener">CheckYourWater.org</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 22, 2026</span></div>
+        <h3>Miami Claypool, Arizona: PFHxS just over the EPA limit</h3>
+        <p>The Arizona Water Co – Miami Claypool report from CheckYourWater.org puts PFHxS at 10.6 parts per trillion, just over the EPA limit of 10 ppt. The system serves 8,656 residents.</p>
+        <p class="fuente">Source: <a href="https://checkyourwater.org/api/report/AZ0404002" target="_blank" rel="noopener">CheckYourWater.org</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 22, 2026</span></div>
+        <h3>North Mohave Valley, Arizona: active health violation, PFOS over the limit</h3>
+        <p>North Mohave Valley&#x27;s water earned an F in ClearWater&#x27;s 2026 report: one active health-based violation sits on the system, and PFOS measured 0.0055 micrograms per liter (5.5 ppt), above the EPA limit of 0.004 µg/L. The system serves about 5,190 people in Bullhead City.</p>
+        <p class="fuente">Source: <a href="https://www.checkclearwater.com/report/AZ0408068" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 22, 2026</span></div>
+        <h3>Sedona, Arizona: PFOA and PFOS over EPA limits</h3>
+        <p>Arizona Water Co – Sedona earned a grade C in ClearWater&#x27;s 2026 report, with PFOA and PFOS over EPA limits in UCMR 5 testing. PFOA measured 0.01 micrograms per liter (10 ppt) and PFOS 0.006 µg/L (6 ppt), both above the 4 ppt limit. The system serves about 12,100 people.</p>
+        <p class="fuente">Source: <a href="https://www.checkclearwater.com/report/AZ0403003" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 21, 2026</span></div>
+        <h3>Prescott, Arizona: PFOA at 11.4 ppt, PFOS also over the limit</h3>
+        <p>Prescott&#x27;s city water system measured PFOA at 11.4 parts per trillion in EPA UCMR 5 testing, well above the federal limit of 4 ppt; PFOS also crossed the limit, at 8.7 ppt. The city&#x27;s system earned a grade C and serves about 42,200 people.</p>
+        <p class="fuente">Source: <a href="https://www.checkclearwater.com/az/prescott" target="_blank" rel="noopener">CheckClearWater</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Local alert</span><span class="fecha">December 19, 2026</span></div>
+        <h3>Bathurst, New Brunswick: boil-water advisory east of the Nepisiguit River</h3>
+        <p>The City of Bathurst issued a boil-water advisory for everything east of the Nepisiguit River after a loss of pressure in the water distribution system. Low pressure can draw outside water into the pipes, letting bacteria, viruses or parasites in. Residents must bring water to a rolling boil for at least one minute before drinking or cooking; the advisory was still in effect on December 21.</p>
+        <p class="fuente">Source: <a href="https://www.bathurst.ca/en/city-news/774/boil-water-advisory-everything-east-of-the-nepisiguit-river" target="_blank" rel="noopener">City of Bathurst</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 17, 2026</span></div>
+        <h3>Dayton, Ohio: PFAS over the federal limit in city and Air Force base water</h3>
+        <p>Ohio EPA sampling data show PFAS over the federal limit in the drinking water of both Wright-Patterson Air Force Base and the City of Dayton. The base&#x27;s treated water tested PFOS as high as 18.2 parts per trillion — over four times the federal limit of 4 ppt — and Dayton&#x27;s Ottawa plant peaked at 18.37 ppt PFOS on July 30, 2026, with the most recent reading, October 29, at 9.8 ppt. Dayton, which serves close to 400,000 people, sued the federal government in February 2026 over the contamination plume.</p>
+        <p class="fuente">Source: <a href="https://despoiler.news/pfas-in-daytons-drinking-water" target="_blank" rel="noopener">The Despoiler</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Local alert</span><span class="fecha">December 15, 2026</span></div>
+        <h3>OSU Research Forests, Oregon: boil-water advisory after E. coli confirmation</h3>
+        <p>Oregon Drinking Water Services posted a system-wide boil-water advisory for the OSU Research Forests water system after a routine sample from December 11 tested positive for E. coli and a repeat sample in distribution tested positive for total coliform. The advisory began December 15 and was still open at last check.</p>
+        <p class="fuente">Source: <a href="https://yourwater.oregon.gov/advisorydetails.php?ISN=28242" target="_blank" rel="noopener">Oregon Drinking Water Services</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Study</span><span class="fecha">December 14, 2026</span></div>
+        <h3>Water hardness linked to blood pressure and weight in 600-adult study</h3>
+        <p>A study in BMC Public Health of 600 adults in Zarand and Sarbisheh, Iran, found significant associations between high water hardness and body mass index, and between medium-to-high hardness and diastolic blood pressure. Mean hardness was 686 mg/L in Zarand and 287 mg/L in Sarbisheh. The authors note these are observational associations and call for cohort studies to confirm them.</p>
+        <p class="fuente">Source: <a href="https://link.springer.com/article/10.1186/s12889-026-30825-8" target="_blank" rel="noopener">BMC Public Health</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Local alert</span><span class="fecha">December 12, 2026</span></div>
+        <h3>Harrison, New Jersey: E. coli in the water, townwide boil-water warning</h3>
+        <p>Harrison&#x27;s Water Department issued a townwide drinking-water warning after a routine sample from December 10 tested positive for E. coli, confirmed by a second sample on December 11. Residents must boil water for one minute before drinking or cooking. The source of the contamination has not been identified; the town expects to resolve it within three to four days.</p>
+        <p class="fuente">Source: <a href="https://www.yourharrison.com/blog/e-coli-found-in-harrison-s-drinking-water-boil-water-advisory-issued" target="_blank" rel="noopener">Your Harrison</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 11, 2026</span></div>
+        <h3>Illinois notifies four Winnebago County water systems of PFOS above the limit</h3>
+        <p>The Illinois Environmental Protection Agency notified North Park Public Water District and three systems that buy its water that a sample detected PFOS at 6.9 parts per trillion, above the state groundwater standard of 4 ppt. In spring 2025 these systems had already been notified of a PFHxS detection.</p>
+        <p class="fuente">Source: <a href="https://pfascentral.org/news/north-park-public-water-district-and-three-satellite-systems-notified-of-right-to-know-requirements" target="_blank" rel="noopener">Illinois EPA</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 10, 2026</span></div>
+        <h3>Review: PFAS in 34.9% of monitored U.S. public water systems</h3>
+        <p>A December 2026 review in Current Environmental Health Reports, using the EPA&#x27;s complete UCMR 5 dataset, found PFAS in 34.9% of 10,312 monitored systems — 3,595 systems serving about 152.1 million people — and 16.7% (1,718 systems, about 80.1 million people) exceeded a federal maximum contaminant level on average. Reverse osmosis and nanofiltration reject over 98% of these compounds.</p>
+        <p class="fuente">Source: <a href="https://scienmag.com/review-finds-pfas-in-34-9-of-monitored-u-s-public-water-systems/" target="_blank" rel="noopener">Current Environmental Health Reports</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Local alert</span><span class="fecha">December 09, 2026</span></div>
+        <h3>Sylvan Grove, Kansas: boil-water advisory after waterline break</h3>
+        <p>The Kansas Department of Health and Environment issued a boil-water advisory for the Sylvan Grove public water supply in Lincoln County after a waterline break caused a loss of pressure in the system. Customers must boil water for one minute before drinking or cooking, until certified laboratory tests confirm the water is safe.</p>
+        <p class="fuente">Source: <a href="https://www.kdhe.ks.gov/m/newsflash/Home/Detail/2309" target="_blank" rel="noopener">KDHE (Kansas Dept. of Health and Environment)</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">December 04, 2026</span></div>
+        <h3>PFAS above the limit in wells at 112 North Carolina fire stations</h3>
+        <p>Researchers from Duke, NC State and UNC Charlotte tested wells at 374 North Carolina fire stations and found at least one PFAS above an EPA limit at 112 of them. At Wake New Hope station, the sum of 69 compounds reached 19,989 parts per trillion, and PFOS measured about 1,000 times the federal limit of 4 ppt. The state offers free testing of nearby private wells and no-cost reverse osmosis systems.</p>
+        <p class="fuente">Source: <a href="https://www.northcarolinahealthnews.org/2026/12/04/pfas-nc-fire-stations/" target="_blank" rel="noopener">NC Health News</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Study</span><span class="fecha">December 04, 2026</span></div>
+        <h3>Study: 90% of Chester County homes have hard or very hard water</h3>
+        <p>Mattioni Plumbing measured tap-water hardness in 101 Chester County, Pennsylvania homes in October 2026: 90% had hard or very hard water and 57% very hard, with a median of 11 grains per gallon (188 mg/L). No home tested soft. The readings were on-site field tests, not laboratory analyses.</p>
+        <p class="fuente">Source: <a href="https://www.callmattioni.com/research/chester-county-residential-water-hardness-report/" target="_blank" rel="noopener">Mattioni Plumbing, Heating &amp; Cooling</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Local alert</span><span class="fecha">December 02, 2026</span></div>
+        <h3>Arkansas City, Kansas: boil-water advisory after waterline break</h3>
+        <p>The Kansas Department of Health and Environment issued a boil-water advisory for part of Arkansas City in Cowley County after a waterline break caused a loss of pressure in the system. Affected customers — from 5th Avenue to Peirce Avenue and the letter streets A through M — must boil water for one minute before drinking or cooking. Low pressure can wipe out chlorine residuals and open the door to bacterial contamination.</p>
+        <p class="fuente">Source: <a href="http://www.coronavirus.kdheks.gov/m/newsflash/Home/Detail/2306" target="_blank" rel="noopener">KDHE (Kansas Dept. of Health and Environment)</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Local alert</span><span class="fecha">November 29, 2026</span></div>
+        <h3>Excelsior Springs, Missouri: boil-water advisory after plant power outage</h3>
+        <p>A 3:48 a.m. Sunday power outage stopped pumping at the Excelsior Springs water treatment plant and put residents of the 1100 and 1200 blocks of St. Louis Avenue and Excelsior Manor Trailer Park under a boil-water advisory. Tests came back clear and the advisory was lifted Monday, December 1. Another reminder that tap water can change overnight.</p>
+        <p class="fuente">Source: <a href="https://cityofesmo.com/index.php/boil-advisory-notice-2/" target="_blank" rel="noopener">City of Excelsior Springs</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">November 05, 2026</span></div>
+        <h3>197 million people drink water with PFAS, final EPA data show</h3>
+        <p>The EPA released the final round of national drinking-water testing, and the Environmental Working Group&#x27;s updated map now counts 13,459 PFAS-contaminated sites across all 50 states — 3,595 of them new in this round. Drinking water in communities home to 197 million people has tested positive for PFAS. The EPA estimates nearly 8% of systems would exceed the PFOA or PFOS limits — the same limits it proposes to delay until 2031.</p>
+        <p class="fuente">Source: <a href="https://www.ewg.org/interactive-maps/pfas_contamination/" target="_blank" rel="noopener">Environmental Working Group</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS technology</span><span class="fecha">October 19, 2026</span></div>
+        <h3>Palladium membrane destroys PFAS instead of just filtering them</h3>
+        <p>Researchers from Rice, Arizona State and Tongji published in PNAS a hydrogen-fed palladium catalytic membrane that captures six regulated PFAS — PFOA, PFOS, PFNA, PFHxS, PFBS and GenX — and breaks their carbon-fluorine bonds. In a 58-day continuous test it removed 93% to 99% of all six, with 83% overall defluorination. It is still lab scale, but it points to destroying forever chemicals instead of piling them up in spent filters.</p>
+        <p class="fuente">Source: <a href="https://pubmed.ncbi.nlm.nih.gov/42896056/" target="_blank" rel="noopener">PNAS</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Local alert</span><span class="fecha">October 10, 2026</span></div>
+        <h3>Maricopa, AZ: boil-water advisory lifted</h3>
+        <p>Follow-up tests came back negative for E. coli and the precautionary boil-water advisory was lifted for Santa Cruz Water Company customers in Maricopa. The scare lasted a day — and it is exactly the kind of event that makes a family check what is in their water.</p>
+        <p class="fuente">Source: <a href="https://www.youtube.com/watch?v=K-LUS6CBpqE" target="_blank" rel="noopener">FOX 10 Phoenix</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Local alert</span><span class="fecha">October 09, 2026</span></div>
+        <h3>Maricopa, AZ: boil-water advisory over possible E. coli</h3>
+        <p>Two preliminary tests turned up possible E. coli in Maricopa tap water, and Santa Cruz Water Company customers were told to boil it. Important fact: a softener does not disinfect — which is why knowing what is in your water matters before choosing equipment.</p>
+        <p class="fuente">Source: <a href="https://fox10phoenix.com" target="_blank" rel="noopener">FOX 10 Phoenix</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Regulation</span><span class="fecha">October 08, 2026</span></div>
+        <h3>EPA takes first step toward regulating microplastics in drinking water</h3>
+        <p>The EPA put microplastics on its draft sixth contaminant candidate list — the first time the agency has considered regulating them in drinking water. The list is the step that comes before any enforceable limit.</p>
+        <p class="fuente">Source: <a href="https://inlandnewstoday.com/story.php?s=80161" target="_blank" rel="noopener">Inland News Today</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS technology</span><span class="fecha">September 28, 2026</span></div>
+        <h3>World&#x27;s first nanobubble system captures and destroys PFAS</h3>
+        <p>StreamGo launched the first integrated system that captures, concentrates, and destroys long- and short-chain PFAS with nanobubbles: instead of leaving forever chemicals behind in spent filter media, it destroys them. It is the commercial side of the same worry reaching home kitchens.</p>
+        <p class="fuente">Source: <a href="http://business.theantlersamerican.com/theantlersamerican/article/gnwcq-2026-9-28-streamgo-names-water-industry-veteran-steve-watzeck-ceo-launches-worlds-first-nanobubble-capture-concentration-and-destroy-system-for-long-and-short-chain-pfas" target="_blank" rel="noopener">StreamGo (comunicado)</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">PFAS</span><span class="fecha">September 27, 2026</span></div>
+        <h3>Pewaukee, Wisconsin warns the whole city: PFAS up in its water</h3>
+        <p>The city mailed a notice to every customer after Well No. 8 tested PFHxS at 47 parts per trillion, nearly five times the limit. The official recommendation: certified carbon filters or reverse osmosis for drinking and cooking water. An August national survey put extreme concern about PFAS in tap water at 74%.</p>
+        <p class="fuente">Source: <a href="https://heartlandpost.com/pewaukee-residents-notified-of-increase-in-forever-chemicals-pfas-in-city-drinking-water/" target="_blank" rel="noopener">The Heartland Post</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Study</span><span class="fecha">September 26, 2026</span></div>
+        <h3>Study: Tampa Bay water runs 9 to 18 grains of hardness</h3>
+        <p>ClearQuest turned three years of real kitchen-tap tests into a public hardness index: all of Tampa Bay landed hard or very hard, and municipal water measured as hard as well water — at the top end, harder. Useful fact: hardness is measured, not guessed.</p>
+        <p class="fuente">Source: <a href="https://telecomindustry.einnews.com/pr_news/945266277/clearquest-index-finds-tampa-bay-water-runs-9-to-18-grains-per-gallon" target="_blank" rel="noopener">EIN News</a></p>
+      </article>
+      <article class="news-card">
+        <div class="meta"><span class="tag">Regulation</span><span class="fecha">September 23, 2026</span></div>
+        <h3>EPA pulls the guidelines that kept PFAS out of drinking water</h3>
+        <p>The EPA withdrew the federal guidance that pushed states to use Clean Water Act permits against PFAS polluters. According to EPA tap-water data cited in the report, about 176 million Americans are on PFAS-contaminated tap water. When regulation loosens, home filtration carries the weight.</p>
+        <p class="fuente">Source: <a href="https://www.publicradioeast.org/2026-09-22/epa-withdraws-environmental-guidelines-designed-to-stop-pfas-from-entering-drinking-water" target="_blank" rel="noopener">Public Radio East</a></p>
+      </article>
+    </div>
     <div class="vacio" id="news-empty" style="display:none">We couldn't load the news right now. Please try again in a few minutes.</div>
   </div>
 </section>
